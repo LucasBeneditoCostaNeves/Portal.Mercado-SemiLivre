@@ -38,8 +38,12 @@ export default function ProductCard({
   }
 
   return (
-    <Link href={`/produto/${product.id}`} className="group block" onClick={handleClick}>
-      <article className="bg-[var(--color-surface-card)] border border-[var(--color-border)] rounded-xl p-3 flex flex-col gap-2 cursor-pointer transition-all group-hover:border-[var(--color-bg-elevated)] group-hover:shadow-lg group-hover:-translate-y-1">
+    <Link
+      href={`/produto/${product.id}`}
+      className="group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-brand-dark)]"
+      onClick={handleClick}
+    >
+      <article className="h-full bg-[var(--color-surface-card)] border border-[var(--color-border)] rounded-xl p-3 flex flex-col gap-2 cursor-pointer transition-all group-hover:border-[var(--color-bg-elevated)] group-hover:shadow-lg group-hover:-translate-y-1">
         <div className="relative w-full aspect-square bg-[var(--color-bg-secondary)] rounded-lg overflow-hidden mb-1">
           <FavoriteButton
             productId={product.id}
@@ -57,15 +61,17 @@ export default function ProductCard({
           />
         </div>
 
-        {product.badge && (
-          <span
-            className={`text-[10px] font-medium px-1.5 py-0.5 rounded w-fit ${badgeStyles[product.badge]}`}
-          >
-            {product.badge}
-          </span>
-        )}
+        <div className="h-[18px]">
+          {product.badge && (
+            <span
+              className={`text-[10px] font-medium px-1.5 py-0.5 rounded w-fit ${badgeStyles[product.badge]}`}
+            >
+              {product.badge}
+            </span>
+          )}
+        </div>
 
-        <p className="text-sm text-[var(--color-text-primary)] leading-snug line-clamp-2">
+        <p className="h-10 text-sm text-[var(--color-text-primary)] leading-snug line-clamp-2">
           {product.title}
         </p>
 
@@ -74,10 +80,10 @@ export default function ProductCard({
           <sup className="text-xs font-normal">,{cents}</sup>
         </p>
 
-        <p className="text-xs text-emerald-400">{product.installments}</p>
+        <p className="text-xs text-[var(--color-success-text)]">{product.installments}</p>
 
         {product.freeShipping && (
-          <p className="text-xs text-emerald-400 flex items-center gap-1">
+          <p className="text-xs text-[var(--color-success-text)] flex items-center gap-1">
             <i className="ti ti-truck text-xs" aria-hidden="true" />
             Frete grátis
           </p>

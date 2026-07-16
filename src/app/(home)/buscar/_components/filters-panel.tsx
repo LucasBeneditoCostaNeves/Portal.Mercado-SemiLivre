@@ -115,7 +115,7 @@ function FilterContent({
             className="rounded accent-[var(--color-brand)]"
           />
           <span className="text-sm text-[var(--color-text-primary)] flex items-center gap-1">
-            <i className="ti ti-truck text-emerald-400 text-xs" />
+            <i className="ti ti-truck text-[var(--color-success-text)] text-xs" />
             Frete grátis
           </span>
         </label>

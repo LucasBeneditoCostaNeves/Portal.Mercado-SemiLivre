@@ -8,7 +8,7 @@ type Props = {
 
 export default function SectionHeader({
   title,
-  href = '#',
+  href,
   linkLabel = 'Ver todos',
 }: Props) {
   return (
@@ -16,13 +16,15 @@ export default function SectionHeader({
       <h3 className="text-base font-medium text-[var(--color-text-primary)]">
         {title}
       </h3>
-      <Link
-        href={href}
-        className="text-xs text-[#FFE600] hover:underline flex items-center gap-1"
-      >
-        {linkLabel}
-        <i className="ti ti-arrow-right text-[11px]" aria-hidden="true" />
-      </Link>
+      {href && (
+        <Link
+          href={href}
+          className="text-xs text-[#FFE600] hover:underline flex items-center gap-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-brand-dark)]"
+        >
+          {linkLabel}
+          <i className="ti ti-arrow-right text-[11px]" aria-hidden="true" />
+        </Link>
+      )}
     </div>
   )
 }

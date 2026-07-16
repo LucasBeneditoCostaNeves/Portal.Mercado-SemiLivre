@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   description: 'Compre, venda e economize de verdade.',
 }
 
-const themeScript = `(function(){try{var t=localStorage.getItem('theme');document.documentElement.classList.add(t==='light'?'light':'dark')}catch(e){document.documentElement.classList.add('dark')}})()`
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');document.documentElement.classList.add(t==='dark'?'dark':'light')}catch(e){document.documentElement.classList.add('light')}})()`
 
 export default async function RootLayout({
   children,
@@ -29,7 +29,7 @@ export default async function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${roboto.variable} h-full antialiased dark`}
+      className={`${roboto.variable} h-full antialiased light`}
       suppressHydrationWarning
     >
       <head>

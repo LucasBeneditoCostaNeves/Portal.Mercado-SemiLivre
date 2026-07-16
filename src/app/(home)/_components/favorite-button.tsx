@@ -87,7 +87,7 @@ export default function FavoriteButton({
       onClick={handleClick}
       disabled={isPending}
       aria-label={isFavorite ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
-      className={`flex items-center justify-center disabled:opacity-50 ${className}`}
+      className={`flex items-center justify-center disabled:opacity-50 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-brand-dark)] ${className}`}
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

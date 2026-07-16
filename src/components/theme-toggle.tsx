@@ -13,7 +13,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-checked={!isDark}
       onClick={toggleTheme}
       aria-label={isDark ? 'Ativar modo claro' : 'Ativar modo escuro'}
-      className={`flex items-center gap-1.5 hover:opacity-80 transition-opacity ${className ?? ''}`}
+      className={`flex items-center gap-1.5 hover:opacity-80 transition-opacity rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-brand-dark)] ${className ?? ''}`}
     >
       <div
         className={`w-9 h-5 rounded-full relative overflow-hidden transition-colors duration-200 ${isDark ? 'bg-[var(--color-brand-dark)]' : 'bg-[var(--color-brand)]'}`}
