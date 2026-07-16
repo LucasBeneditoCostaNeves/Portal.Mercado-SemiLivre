@@ -76,7 +76,7 @@ export function LoginForm() {
       </div>
 
       {state.message && !state.success && (
-        <p role="alert" className="text-sm text-red-400 text-center">
+        <p role="alert" className="text-sm text-[var(--color-danger-text)] text-center">
           {state.message}
         </p>
       )}

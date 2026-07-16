@@ -36,3 +36,20 @@ export async function getFavoritesMap(token: string): Promise<Record<string, str
   if (!data) return {}
   return Object.fromEntries(data.items.map((item) => [item.productId, item.favoriteId]))
 }
+
+// Additive variant that surfaces load failures instead of silently returning
+// an empty map — lets callers distinguish "no favorites" from "couldn't load
+// favorites" without changing getFavoritesMap's existing contract/callers.
+export async function getFavoritesMapWithStatus(
+  token: string,
+): Promise<{ map: Record<string, string>; failed: boolean }> {
+  try {
+    const data = await getFavorites(token, 1, 100)
+    return {
+      map: Object.fromEntries(data.items.map((item) => [item.productId, item.favoriteId])),
+      failed: false,
+    }
+  } catch {
+    return { map: {}, failed: true }
+  }
+}

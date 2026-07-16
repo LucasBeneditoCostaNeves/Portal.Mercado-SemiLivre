@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 const promoCards = [
   {
     id: 'mercado-pago',
@@ -6,7 +8,10 @@ const promoCards = [
     title: 'Mercado Pago',
     description:
       'Pague com segurança, parcelado em até 12x sem juros e com proteção total nas suas compras.',
-    cta: 'Conhecer',
+    // No dedicated Mercado Pago info page exists yet — card stays informational
+    // rather than linking a CTA to nowhere.
+    cta: null,
+    href: null,
   },
   {
     id: 'entrega-full',
@@ -16,6 +21,7 @@ const promoCards = [
     description:
       'Produtos com o selo Full chegam em até 24h diretamente dos nossos centros de distribuição.',
     cta: 'Ver produtos Full',
+    href: '/c/bestsellers?freeShipping=true',
   },
 ]
 
@@ -67,12 +73,15 @@ export default function PromoRow() {
             <p className={`text-xs leading-relaxed ${styles.description}`}>
               {card.description}
             </p>
-            <button
-              className={`${styles.btn} text-xs font-medium px-4 py-2 rounded-lg w-fit flex items-center gap-1.5 hover:opacity-90 transition-opacity`}
-            >
-              {card.cta}
-              <i className="ti ti-arrow-right text-xs" aria-hidden="true" />
-            </button>
+            {card.href && (
+              <Link
+                href={card.href}
+                className={`${styles.btn} text-xs font-medium px-4 py-2 rounded-lg w-fit flex items-center gap-1.5 hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-brand-dark)]`}
+              >
+                {card.cta}
+                <i className="ti ti-arrow-right text-xs" aria-hidden="true" />
+              </Link>
+            )}
           </div>
         )
       })}

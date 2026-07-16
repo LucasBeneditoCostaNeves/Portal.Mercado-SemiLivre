@@ -1,5 +1,3 @@
-export const dynamic = 'force-dynamic'
-
 import Navbar from './(home)/_components/navbar'
 import Subnav from './(home)/_components/subnav'
 import HeroBanner from './(home)/_components/hero-banner'
@@ -13,22 +11,30 @@ import {
   getDepartments,
   getRecommended,
 } from '@/services/catalog.service'
-import { getFavoritesMap } from '@/services/favorites.service'
+import { getFavoritesMapWithStatus } from '@/services/favorites.service'
 import { getSession } from '@/lib/session'
+import { LoadErrorToast } from '@/components/load-error-toast'
 
 export default async function Home() {
   const token = (await getSession()) ?? null
 
-  const [bestsellers, recommended, departments, favoritesMap] =
+  const [bestsellers, recommended, departments, favoritesResult] =
     await Promise.all([
-      getBestsellers(100),
-      getRecommended(100),
+      getBestsellers(10),
+      getRecommended(10),
       getDepartments(),
-      token ? getFavoritesMap(token) : Promise.resolve({}),
+      token
+        ? getFavoritesMapWithStatus(token)
+        : Promise.resolve({ map: {}, failed: false }),
     ])
+  const { map: favoritesMap, failed: favoritesFailed } = favoritesResult
 
   return (
     <div className="flex flex-col min-h-full bg-[var(--color-bg-primary)]">
+      <LoadErrorToast
+        failed={favoritesFailed}
+        message="Não foi possível carregar seus favoritos agora."
+      />
       <Navbar />
       {/* <Subnav /> */}
 
@@ -36,14 +42,14 @@ export default async function Home() {
         <HeroBanner />
 
         <section>
-          <SectionHeader title="Departamentos" href="#" />
+          <SectionHeader title="Departamentos" />
           <DepartmentsGrid departments={departments} />
         </section>
 
         <ProductsSection
           title="Mais vendidos"
           products={bestsellers}
-          href="#"
+          href="/c/bestsellers"
           favoritesMap={favoritesMap}
         />
 
@@ -52,7 +58,7 @@ export default async function Home() {
         <ProductsSection
           title="Recomendados para você"
           products={recommended}
-          href="#"
+          href="/c/recommended"
           linkLabel="Ver mais"
           favoritesMap={favoritesMap}
         />

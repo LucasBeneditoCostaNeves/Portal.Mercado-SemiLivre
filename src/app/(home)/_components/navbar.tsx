@@ -10,7 +10,7 @@ import { SearchForm } from './search-form'
 
 function SearchFormFallback() {
   return (
-    <div className="flex items-center w-full bg-white rounded-xl overflow-hidden shadow-sm ring-1 ring-yellow-300">
+    <div className="flex items-center w-full bg-white rounded-xl overflow-hidden shadow-sm ring-1 ring-yellow-300 focus-within:ring-2 focus-within:ring-yellow-400 transition-shadow">
       <input
         type="text"
         placeholder="Buscar produtos, marcas e muito mais…"
@@ -42,12 +42,20 @@ async function CartBadge() {
       </span>
     )
   } catch {
-    return null
+    return (
+      <span
+        role="img"
+        aria-label="Não foi possível carregar o carrinho"
+        className="absolute -top-1.5 -right-2 w-3.5 h-3.5 rounded-full bg-[#B91C1C] text-white flex items-center justify-center leading-none"
+      >
+        <i className="ti ti-exclamation-mark text-[9px]" aria-hidden="true" />
+      </span>
+    )
   }
 }
 
 const navLinkClass =
-  'flex flex-col items-center gap-0.5 text-[var(--color-brand-dark)] px-2 py-1 rounded-lg hover:bg-black/10 transition-colors'
+  'flex flex-col items-center gap-0.5 text-[var(--color-brand-dark)] px-2 py-1 rounded-lg hover:bg-black/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-brand-dark)]'
 
 async function UserButton() {
   const token = await getSession()
@@ -73,7 +81,7 @@ async function UserButton() {
         {initial ?? <i className="ti ti-user text-base" aria-hidden="true" />}
       </span>
       <span className="text-[11px] font-medium whitespace-nowrap">
-        {name ? '' : 'Minha conta'}
+        Minha conta
       </span>
     </Link>
   )
@@ -83,7 +91,10 @@ export default async function Navbar() {
   return (
     <header className="bg-[var(--color-brand)] px-4 lg:px-10 py-3 shadow-md">
       <div className="flex flex-wrap items-center gap-x-2 gap-y-3 max-w-[1200px] m-auto">
-        <Link href="/" className="flex items-center shrink-0 order-1">
+        <Link
+          href="/"
+          className="flex items-center shrink-0 order-1 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-brand-dark)]"
+        >
           <Image
             src="/logo-mercadoSemilivre.png"
             alt="Mercado Semilivre"
@@ -100,7 +111,7 @@ export default async function Navbar() {
           aria-label="Ações do usuário"
         >
           <UserButton />
-          <Link href="#" className={navLinkClass}>
+          <Link href="/ajuda" className={navLinkClass} aria-label="Solicitações">
             <Image
               src="/icon-request.svg"
               alt=""
@@ -111,13 +122,9 @@ export default async function Navbar() {
           </Link>
           <Link href="/favoritos" className={navLinkClass}>
             <i className="ti ti-heart text-xl" aria-hidden="true" />
-            <Image
-              src="/icon-favorite.png"
-              alt=""
-              width={28}
-              height={28}
-              aria-hidden="true"
-            />
+            <span className="text-[11px] font-medium whitespace-nowrap">
+              Favoritos
+            </span>
           </Link>
           <Link href="/carrinho" className={navLinkClass}>
             <span className="relative">
@@ -130,10 +137,13 @@ export default async function Navbar() {
               />
               <CartBadge />
             </span>
+            <span className="text-[11px] font-medium whitespace-nowrap">
+              Carrinho
+            </span>
           </Link>
-          {/* <div className="ml-1">
+          <div className="ml-1">
             <ThemeToggle />
-          </div> */}
+          </div>
         </nav>
 
         <div className="w-full order-3 lg:order-2 lg:w-auto lg:flex-1">
