@@ -78,7 +78,7 @@ export function PersonalDataForm({ onBack, onSuccess }: Props) {
             className={inputCls}
           />
           {state.errors?.cpf && (
-            <p id="cpf-error" role="alert" className="text-xs text-red-400">
+            <p id="cpf-error" role="alert" className="text-xs text-[var(--color-danger-text)]">
               {state.errors.cpf[0]}
             </p>
           )}
@@ -110,7 +110,7 @@ export function PersonalDataForm({ onBack, onSuccess }: Props) {
             <p
               id="birthDate-error"
               role="alert"
-              className="text-xs text-red-400"
+              className="text-xs text-[var(--color-danger-text)]"
             >
               {state.errors.birthDate[0]}
             </p>
@@ -138,7 +138,7 @@ export function PersonalDataForm({ onBack, onSuccess }: Props) {
           className={inputCls}
         />
         {state.errors?.phone && (
-          <p id="phone-error" role="alert" className="text-xs text-red-400">
+          <p id="phone-error" role="alert" className="text-xs text-[var(--color-danger-text)]">
             {state.errors.phone[0]}
           </p>
         )}
@@ -186,7 +186,7 @@ export function PersonalDataForm({ onBack, onSuccess }: Props) {
               className={inputCls}
             />
             {state.errors?.cep && (
-              <p id="cep-error" role="alert" className="text-xs text-red-400">
+              <p id="cep-error" role="alert" className="text-xs text-[var(--color-danger-text)]">
                 {state.errors.cep[0]}
               </p>
             )}

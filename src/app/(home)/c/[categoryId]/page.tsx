@@ -16,6 +16,15 @@ type Props = {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }
 
+// Virtual categories: not real departments, but valid `category` filters the
+// catalog API already accepts (see getBestsellers/getRecommended). Lets the
+// homepage's "Ver mais" links land on a real, paginated listing instead of
+// duplicating the department-lookup flow.
+const VIRTUAL_CATEGORIES: Record<string, string> = {
+  bestsellers: 'Mais vendidos',
+  recommended: 'Recomendados para você',
+}
+
 function getString(
   raw: { [key: string]: string | string[] | undefined },
   key: string
@@ -26,6 +35,9 @@ function getString(
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { categoryId } = await params
+  if (categoryId in VIRTUAL_CATEGORIES) {
+    return { title: `${VIRTUAL_CATEGORIES[categoryId]} | Mercado SemiLivre` }
+  }
   try {
     const departments = await getDepartments()
     const dept = departments.find((d) => d.id === categoryId)
@@ -51,14 +63,20 @@ export default async function CategoryPage({ params, searchParams }: Props) {
     brand: getString(rawSearchParams, 'brand'),
   }
 
-  const departments = await getDepartments()
-  const department = departments.find((d) => d.id === categoryId)
-  if (!department) notFound()
+  const virtualLabel = VIRTUAL_CATEGORIES[categoryId]
+  let categoryLabel = virtualLabel
+
+  if (!virtualLabel) {
+    const departments = await getDepartments()
+    const department = departments.find((d) => d.id === categoryId)
+    if (!department) notFound()
+    categoryLabel = department.label
+  }
 
   const token = (await getSession()) ?? null
 
   const [products, favoritesMap] = await Promise.all([
-    getProductsByCategory(department.label, { limit: 20, ...categoryParams }),
+    getProductsByCategory(categoryLabel, { limit: 20, ...categoryParams }),
     token ? getFavoritesMap(token) : Promise.resolve({}),
   ])
 
@@ -66,12 +84,12 @@ export default async function CategoryPage({ params, searchParams }: Props) {
     <>
       <Navbar />
       <main className="max-w-[1200px] mx-auto px-4 sm:px-6 py-6">
-        <CategoryHeader label={department.label} total={products.total} />
+        <CategoryHeader label={categoryLabel} total={products.total} />
         <CategoryResultsClient
           initialItems={products.items}
           total={products.total}
           initialHasMore={products.hasMore}
-          categoryLabel={department.label}
+          categoryLabel={categoryLabel}
           searchParams={categoryParams}
           favoritesMap={favoritesMap}
         />

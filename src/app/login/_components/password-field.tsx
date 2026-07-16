@@ -77,7 +77,7 @@ export function PasswordField({
         </button>
       </div>
       {error && (
-        <p id={`${id}-error`} role="alert" className="text-xs text-red-400">
+        <p id={`${id}-error`} role="alert" className="text-xs text-[var(--color-danger-text)]">
           {error}
         </p>
       )}

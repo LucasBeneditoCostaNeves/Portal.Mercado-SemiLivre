@@ -11,12 +11,12 @@ export async function addToCart(productVariationId: string, quantity: number) {
   if (!token) return { error: 'Não autenticado' }
 
   try {
-    await authenticatedFetch('/cart/items', token, {
+    const cartItem = await authenticatedFetch<{ id: string }>('/cart/items', token, {
       method: 'POST',
       body: JSON.stringify({ productVariationId, quantity }),
     })
     revalidatePath('/carrinho')
-    return { success: true }
+    return { success: true, cartItemId: cartItem.id }
   } catch (err) {
     return { error: err instanceof Error ? err.message : 'Erro ao adicionar ao carrinho' }
   }

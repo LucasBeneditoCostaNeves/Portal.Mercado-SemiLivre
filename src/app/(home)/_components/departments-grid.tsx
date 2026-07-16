@@ -27,7 +27,7 @@ export default function DepartmentsGrid({
           <Link
             key={dept.id}
             href={`/c/${dept.id}`}
-            className="bg-[var(--color-surface-card)] border border-[var(--color-border)] rounded-xl px-2 py-3.5 flex flex-col items-center gap-2 hover:border-[var(--color-bg-elevated)] transition-colors"
+            className="bg-[var(--color-surface-card)] border border-[var(--color-border)] rounded-xl px-2 py-3.5 flex flex-col items-center gap-2 hover:border-[var(--color-bg-elevated)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-brand-dark)]"
           >
             <div className={`w-10 h-10 rounded-full overflow-hidden flex items-center justify-center ${image ? '' : 'bg-[var(--color-brand)]'}`}>
               {image ? (

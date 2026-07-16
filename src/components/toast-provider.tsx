@@ -2,8 +2,11 @@
 
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
+import { useTheme } from './theme-provider'
 
 export function ToastProvider() {
+  const { theme } = useTheme()
+
   return (
     <ToastContainer
       position="top-right"
@@ -12,7 +15,7 @@ export function ToastProvider() {
       newestOnTop
       closeOnClick
       pauseOnHover
-      theme="dark"
+      theme={theme}
     />
   )
 }

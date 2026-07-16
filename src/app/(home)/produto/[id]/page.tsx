@@ -9,6 +9,7 @@ import ProductGallery from './_components/product-gallery'
 import ProductInfo from './_components/product-info'
 import PriceBox from './_components/price-box'
 import ProductInfoCards from './_components/product-info-cards'
+import ProductPurchasePanel from './_components/product-purchase-panel'
 import ProductSpecs from './_components/product-specs'
 import ProductReviewsSection from './_components/product-reviews-section'
 import Navbar from '../../_components/navbar'
@@ -91,38 +92,37 @@ export default async function ProductDetailPage({
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col gap-6">
         <Breadcrumbs category={product.category} productTitle={product.title} />
 
-        <div className="grid grid-cols-1 lg:grid-cols-[7fr_5fr] gap-6 pb-6 border-b border-[var(--color-border)]">
-          <ProductGallery
-            imageUrl={product.imageUrl}
-            images={product.images}
-            title={product.title}
-          />
-
-          <div className="flex flex-col gap-6">
-            <ProductInfo
+        <ProductPurchasePanel variations={product.variations}>
+          <div className="grid grid-cols-1 lg:grid-cols-[7fr_5fr] gap-6 pb-6 border-b border-[var(--color-border)]">
+            <ProductGallery
+              imageUrl={product.imageUrl}
+              images={product.images}
               title={product.title}
-              rating={product.rating}
-              reviewCount={product.reviewCount}
-              seller={product.seller}
-              badge={product.badge}
-              description={product.description}
-              productId={id}
-              initialIsFavorite={favoriteStatus.isFavorite}
-              initialFavoriteId={favoriteStatus.favoriteId}
             />
-            <PriceBox
-              price={product.price}
-              installments={product.installments}
-              freeShipping={product.freeShipping}
-              variationId={product.variations[0]?.id ?? ''}
-              productId={id}
-            />
+
+            <div className="flex flex-col gap-6">
+              <ProductInfo
+                title={product.title}
+                rating={product.rating}
+                reviewCount={product.reviewCount}
+                seller={product.seller}
+                badge={product.badge}
+                description={product.description}
+                productId={id}
+                initialIsFavorite={favoriteStatus.isFavorite}
+                initialFavoriteId={favoriteStatus.favoriteId}
+              />
+              <PriceBox
+                installments={product.installments}
+                freeShipping={product.freeShipping}
+              />
+            </div>
           </div>
-        </div>
 
-        <ProductInfoCards warrantyInformation={product.warrantyInformation} />
+          <ProductInfoCards warrantyInformation={product.warrantyInformation} />
 
-        <ProductSpecs variations={product.variations} />
+          <ProductSpecs />
+        </ProductPurchasePanel>
 
         <Suspense fallback={<ReviewsSectionSkeleton />}>
           <ProductReviewsSection

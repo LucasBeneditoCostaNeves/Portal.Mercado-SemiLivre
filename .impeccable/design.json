@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-15T00:00:00.000Z",
+  "title": "Design System: Mercado Semilivre",
+  "extensions": {
+    "colorMeta": {
+      "market-yellow": {
+        "role": "primary",
+        "displayName": "Market Yellow",
+        "canonical": "#FFE600",
+        "tonalRamp": ["#4D3F00", "#7A6400", "#A68800", "#D3AD00", "#FFD100", "#FFE600", "#FFED66", "#FFF6B3"]
+      },
+      "semilivre-navy": {
+        "role": "secondary",
+        "displayName": "Semilivre Navy",
+        "canonical": "#2D3277",
+        "tonalRamp": ["#0E0F26", "#1A1D45", "#232764", "#2D3277", "#3E4494", "#565CB0", "#8286C9", "#B5B8E2"]
+      },
+      "paper-white": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": ["#71717A", "#A1A1AA", "#D4D4D8", "#E4E4E7", "#F4F4F5", "#FAFAFA", "#FFFFFF", "#FFFFFF"],
+        "note": "Light-theme canvas (--color-bg-primary). Inverts to #18181B in dark mode."
+      },
+      "cloud-grey": {
+        "role": "neutral",
+        "displayName": "Cloud Grey",
+        "canonical": "#F4F4F5",
+        "tonalRamp": ["#18181B", "#27272A", "#3F3F46", "#71717A", "#A1A1AA", "#D4D4D8", "#E4E4E7", "#F4F4F5"],
+        "note": "Light-theme surface (--color-bg-secondary / --color-surface-card). Inverts to #27272A in dark mode."
+      },
+      "mist-grey": {
+        "role": "neutral",
+        "displayName": "Mist Grey",
+        "canonical": "#E4E4E7",
+        "tonalRamp": ["#18181B", "#27272A", "#3F3F46", "#71717A", "#A1A1AA", "#D4D4D8", "#E4E4E7", "#F4F4F5"],
+        "note": "Light-theme elevated surface (--color-bg-elevated). Inverts to #3F3F46 in dark mode."
+      },
+      "hairline-grey": {
+        "role": "neutral",
+        "displayName": "Hairline Grey",
+        "canonical": "#D4D4D8",
+        "tonalRamp": ["#18181B", "#27272A", "#3F3F46", "#71717A", "#A1A1AA", "#C4C4CC", "#D4D4D8", "#E4E4E7"],
+        "note": "Light-theme border (--color-border). Inverts to #3F3F46 in dark mode."
+      },
+      "carbon-ink": {
+        "role": "neutral",
+        "displayName": "Carbon Ink",
+        "canonical": "#18181B",
+        "tonalRamp": ["#0A0A0B", "#18181B", "#27272A", "#3F3F46", "#52525B", "#71717A", "#A1A1AA", "#D4D4D8"],
+        "note": "Light-theme primary text (--color-text-primary). Inverts to #FFFFFF in dark mode."
+      },
+      "slate-zinc": {
+        "role": "neutral",
+        "displayName": "Slate Zinc",
+        "canonical": "#52525B",
+        "tonalRamp": ["#18181B", "#27272A", "#3F3F46", "#52525B", "#71717A", "#A1A1AA", "#D4D4D8", "#E4E4E7"],
+        "note": "Light-theme secondary text (--color-text-secondary). Inverts to #A1A1AA in dark mode."
+      },
+      "faint-zinc": {
+        "role": "neutral",
+        "displayName": "Faint Zinc",
+        "canonical": "#71717A",
+        "tonalRamp": ["#27272A", "#3F3F46", "#52525B", "#71717A", "#8A8A94", "#A1A1AA", "#C4C4CC", "#E4E4E7"],
+        "note": "Tertiary text (--color-text-tertiary). Same value in both themes."
+      },
+      "pure-white": {
+        "role": "neutral",
+        "displayName": "Pure White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": ["#71717A", "#A1A1AA", "#D4D4D8", "#E4E4E7", "#F4F4F5", "#FAFAFA", "#FFFFFF", "#FFFFFF"],
+        "note": "Fixed (--color-white). Does not invert with the theme toggle."
+      },
+      "signage-ink": {
+        "role": "neutral",
+        "displayName": "Signage Ink",
+        "canonical": "#18181B",
+        "tonalRamp": ["#0A0A0B", "#18181B", "#27272A", "#3F3F46", "#52525B", "#71717A", "#A1A1AA", "#D4D4D8"],
+        "note": "Fixed (--color-brand-black). Ink on yellow surfaces; does not invert with the theme toggle."
+      },
+      "trust-green": {
+        "role": "tertiary",
+        "displayName": "Trust Green",
+        "canonical": "#34D399",
+        "tonalRamp": ["#022C22", "#064E3B", "#065F46", "#059669", "#10B981", "#34D399", "#6EE7B7", "#A7F3D0"]
+      },
+      "deep-trust-green": {
+        "role": "tertiary",
+        "displayName": "Deep Trust Green",
+        "canonical": "#022C22",
+        "tonalRamp": ["#00110D", "#022C22", "#064E3B", "#065F46", "#059669", "#10B981", "#34D399", "#6EE7B7"]
+      },
+      "alert-red": {
+        "role": "tertiary",
+        "displayName": "Alert Red",
+        "canonical": "#EF4444",
+        "tonalRamp": ["#450A0A", "#7F1D1D", "#991B1B", "#B91C1C", "#DC2626", "#EF4444", "#F87171", "#FCA5A5"]
+      },
+      "default-amber": {
+        "role": "tertiary",
+        "displayName": "Default Amber",
+        "canonical": "#D97706",
+        "tonalRamp": ["#451A03", "#78350F", "#92400E", "#B45309", "#D97706", "#F59E0B", "#FBBF24", "#FDE68A"]
+      }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Headline", "purpose": "Hero banner copy, cadastro/login step headings. The system's size ceiling." },
+      "title": { "displayName": "Title", "purpose": "Section headers, product page titles." },
+      "body": { "displayName": "Body", "purpose": "The workhorse size: product titles, prices, form fields, nav links." },
+      "label": { "displayName": "Label", "purpose": "Functional uppercase micro-copy only: table headers, summary labels, badge text." }
+    },
+    "shadows": [
+      { "name": "hover-lift", "value": "shadow-lg + translateY(-4px)", "purpose": "Product card hover — the signature clickable cue." },
+      { "name": "ambient-chrome", "value": "shadow-md", "purpose": "Navbar, sitting above scrolled content." },
+      { "name": "contained", "value": "shadow-sm", "purpose": "Small circular controls and selected light-surface cards." }
+    ],
+    "motion": [
+      { "name": "transition-colors", "value": "transition-colors", "purpose": "Default for hover/focus color and background changes, including the theme toggle." },
+      { "name": "transition-all", "value": "transition-all", "purpose": "Product card hover: border, shadow, and transform together." }
+    ],
+    "breakpoints": [
+      { "name": "mobile-logo", "value": "395px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Brand CTA on marketing-adjacent surfaces (hero, cadastro banner). Identical in both themes.",
+      "html": "<button class=\"ds-btn-primary\">Ver todas as ofertas</button>",
+      "css": ".ds-btn-primary { background: #FFE600; color: #18181B; font-size: 14px; font-weight: 500; padding: 10px 20px; border-radius: 8px; border: none; display: inline-flex; align-items: center; gap: 6px; transition: background 0.2s; } .ds-btn-primary:hover { background: #FACC15; } .ds-btn-primary:focus-visible { outline: 2px solid #2D3277; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Full-width form submit button used across auth and checkout forms. Shown in light-theme (default) colors.",
+      "html": "<button class=\"ds-btn-secondary\">Criar conta</button>",
+      "css": ".ds-btn-secondary { width: 100%; background: #F4F4F5; color: #18181B; font-size: 14px; font-weight: 700; padding: 14px 16px; border-radius: 12px; border: 1px solid #D4D4D8; transition: background 0.2s; } .ds-btn-secondary:hover { background: #E4E4E7; } .ds-btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Product Card",
+      "kind": "card",
+      "refersTo": "card-product",
+      "description": "The core storefront primitive: image, badge, title, price, shipping/rating meta. Shown in light-theme (default) colors.",
+      "html": "<article class=\"ds-card-product\"><div class=\"ds-card-product__image\"></div><span class=\"ds-card-product__badge\">OFERTA</span><p class=\"ds-card-product__title\">Cadeira gamer ergonômica reclinável</p><p class=\"ds-card-product__price\">R$ 899<sup>,90</sup></p></article>",
+      "css": ".ds-card-product { background: #F4F4F5; border: 1px solid #D4D4D8; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s; } .ds-card-product:hover { border-color: #D4D4D8; box-shadow: 0 10px 15px rgba(0,0,0,0.12); transform: translateY(-4px); } .ds-card-product__image { width: 100%; aspect-ratio: 1; background: #E4E4E7; border-radius: 8px; } .ds-card-product__badge { font-size: 10px; font-weight: 500; padding: 2px 6px; border-radius: 4px; background: #FFE600; color: #18181B; width: fit-content; } .ds-card-product__title { font-size: 14px; color: #18181B; line-height: 1.375; } .ds-card-product__price { font-size: 18px; font-weight: 500; color: #18181B; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input-text",
+      "description": "Standard form field used across auth, checkout, and admin forms. Shown in light-theme (default) colors.",
+      "html": "<input class=\"ds-input-text\" type=\"email\" placeholder=\"seu@email.com\" />",
+      "css": ".ds-input-text { width: 100%; padding: 12px 16px; background: #F4F4F5; border: 1px solid #D4D4D8; border-radius: 12px; color: #18181B; font-size: 14px; transition: box-shadow 0.15s, border-color 0.15s; } .ds-input-text::placeholder { color: #52525B; } .ds-input-text:focus { outline: none; box-shadow: 0 0 0 2px #FFE600; border-color: transparent; }"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "navbar",
+      "description": "Market Yellow header bar with logo, search, account/cart/favorites links, and the light/dark theme toggle. Identical in both themes.",
+      "html": "<header class=\"ds-navbar\"><div class=\"ds-navbar__logo\"></div><input class=\"ds-navbar__search\" placeholder=\"Buscar produtos, marcas e muito mais…\" /><a class=\"ds-navbar__link\">Entrar</a></header>",
+      "css": ".ds-navbar { background: #FFE600; padding: 12px 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 8px; } .ds-navbar__logo { width: 108px; height: 36px; border-radius: 12px; background: #18181B; } .ds-navbar__search { flex: 1; height: 40px; padding: 0 16px; border-radius: 12px; border: none; background: #FFFFFF; font-size: 14px; } .ds-navbar__link { color: #2D3277; font-size: 11px; font-weight: 500; padding: 4px 8px; border-radius: 8px; transition: background 0.2s; } .ds-navbar__link:hover { background: rgba(0,0,0,0.1); }"
+    },
+    {
+      "name": "Step Indicator",
+      "kind": "custom",
+      "refersTo": "step-indicator",
+      "description": "Dot-segment progress cue used in cadastro wizard and checkout stepper. Shown in light-theme (default) colors.",
+      "html": "<div class=\"ds-step-indicator\"><span class=\"ds-step-indicator__dot ds-step-indicator__dot--active\"></span><span class=\"ds-step-indicator__dot\"></span><span class=\"ds-step-indicator__dot\"></span></div>",
+      "css": ".ds-step-indicator { display: flex; gap: 8px; } .ds-step-indicator__dot { height: 4px; width: 40px; border-radius: 9999px; background: #E4E4E7; transition: background 0.2s; } .ds-step-indicator__dot--active { background: #FFE600; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Mercado Livre, Refined",
+    "overview": "Mercado Semilivre is a dense, product-register marketplace built on a light, paper-white canvas with market yellow (#FFE600) as its single loud signal color — this is, if anything, more faithful to the real Mercado Livre than a dark canvas ever was, since the reference itself is a light-dominant UI. A full dark mode ships alongside it (toggle in the navbar), reusing the exact same component vocabulary with an inverted neutral ramp, for users who prefer it. The system exists to prove a faithful, well-crafted clone can be built end-to-end: every screen, from storefront to checkout to supplier and admin tools, should read as confidently as the real thing, never like a student exercise or a bolted-together backoffice. Density and scanability win over open whitespace, because the job on every screen is comparing, deciding, and buying, not being persuaded by a pitch. The system explicitly rejects the generic SaaS/dashboard look: the fornecedor and admin surfaces manage coupons and listings, but they share the same paper-and-yellow vocabulary as the storefront, not a flat gray enterprise-tool palette.",
+    "keyCharacteristics": [
+      "Paper-white canvas, one loud accent — market yellow used deliberately, never diluted into a gradient or paired with a second bright hue.",
+      "Confident and tactile — cards lift on hover, buttons feel solid and clickable, never mushy or flat-only.",
+      "Dense by design — compact padding and a tight type scale built for scanning many products fast, not for slow editorial reading.",
+      "One voice across registers and both themes — storefront, checkout, supplier tools, and admin tools all speak the same visual language, light or dark."
+    ],
+    "rules": [
+      { "name": "The One Yellow Rule", "body": "Market Yellow is a signal, not a background. It fills small, deliberate shapes — buttons, badges, the navbar, progress dots — never a full section background outside the navbar itself.", "section": "colors" },
+      { "name": "The Canvas/Ink Inversion Rule", "body": "Exactly six neutral roles (canvas, surface, elevated surface, border, primary text, secondary text) swap values between light and dark; nothing else in the palette changes. Any new neutral must use one of these six CSS custom properties, never a literal hex.", "section": "colors" },
+      { "name": "The Light-Surface Exception Rule", "body": "Checkout's address cards, coupon inputs, and the navbar avatar circle render on Pure White regardless of the active theme — a deliberate, contained exception, not a pattern to spread elsewhere.", "section": "colors" },
+      { "name": "The One Workhorse Rule", "body": "text-sm (14px) is the default for nearly everything readable. Reach for text-xs only for metadata and headline only for the 2-3 largest moments per screen.", "section": "typography" },
+      { "name": "The Flat-by-Default Rule", "body": "No card, button, or panel carries a shadow at rest, in either theme. Depth is earned by interaction, not applied by default.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep Market Yellow to small, deliberate shapes — never a full-section background outside the navbar.",
+      "Do treat shadow-lg + lift as the universal 'this is interactive' cue on hover; keep every resting surface flat, in both themes.",
+      "Do carry the paper-and-yellow vocabulary into fornecedor and admin screens exactly as used in the storefront.",
+      "Do reserve uppercase tracked labels for functional micro-copy only.",
+      "Do use the six theme-adaptive CSS custom properties for any new neutral surface or text, never a literal gray hex."
+    ],
+    "donts": [
+      "Don't ship a generic SaaS/dashboard look in admin or fornecedor areas.",
+      "Don't add a tiny uppercase tracked eyebrow above every new section.",
+      "Don't introduce a second bright accent color alongside Market Yellow.",
+      "Don't add ambient shadows to resting cards, buttons, or panels.",
+      "Don't hardcode a light-theme-only or dark-theme-only gray value on a new component."
+    ]
+  }
+}

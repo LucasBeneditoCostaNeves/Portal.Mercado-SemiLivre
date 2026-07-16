@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 const stats = [
   { value: '+120k', label: 'produtos em oferta' },
   { value: '12x', label: 'sem juros' },
@@ -24,10 +26,13 @@ export default function HeroBanner() {
           <br />
           Parcele em até 12x sem juros.
         </p>
-        <button className="bg-[#FFE600] text-zinc-900 text-sm font-medium px-5 py-2.5 rounded-lg w-fit flex items-center gap-1.5 hover:bg-yellow-400 transition-colors">
+        <Link
+          href="/c/bestsellers"
+          className="bg-[#FFE600] text-zinc-900 text-sm font-medium px-5 py-2.5 rounded-lg w-fit flex items-center gap-1.5 hover:bg-yellow-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-brand-dark)]"
+        >
           Ver todas as ofertas
           <i className="ti ti-arrow-right text-sm" aria-hidden="true" />
-        </button>
+        </Link>
       </div>
 
       <div className="flex gap-3 lg:gap-4 w-full lg:w-auto">

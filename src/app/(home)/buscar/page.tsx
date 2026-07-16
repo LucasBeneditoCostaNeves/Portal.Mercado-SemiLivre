@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation'
 import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import type { SearchParams } from '@/types/search'
-import { searchProducts } from '@/services/catalog.service'
+import { getDepartments, searchProducts } from '@/services/catalog.service'
 import { recordSearch } from '@/services/history.service'
 import { getFavoritesMap } from '@/services/favorites.service'
 import { getSession } from '@/lib/session'
@@ -63,9 +63,10 @@ export default async function BuscarPage({ searchParams }: Props) {
     category: params.category ? params.category.split(',') : undefined,
   }
 
-  const [result, favoritesMap] = await Promise.all([
+  const [result, favoritesMap, departments] = await Promise.all([
     searchProducts(q, filters),
     token ? getFavoritesMap(token) : Promise.resolve({}),
+    getDepartments(),
   ])
 
   const availableBrands = [
@@ -76,7 +77,16 @@ export default async function BuscarPage({ searchParams }: Props) {
     ),
   ]
 
-  const availableCategories: string[] = []
+  const availableCategories = departments.map((d) => d.label)
+
+  const hasActiveFilters = Boolean(
+    filters.freeShipping ||
+      filters.minPrice !== undefined ||
+      filters.maxPrice !== undefined ||
+      filters.minRating !== undefined ||
+      filters.brand?.length ||
+      filters.category?.length
+  )
 
   if (result.total === 0) {
     return (
@@ -84,7 +94,7 @@ export default async function BuscarPage({ searchParams }: Props) {
         <Navbar />
         <main className="max-w-[1200px] mx-auto px-4 sm:px-6 py-6 flex flex-col gap-4">
           <SearchHeader query={q} total={0} />
-          <EmptySearchState query={q} />
+          <EmptySearchState query={q} hasActiveFilters={hasActiveFilters} />
         </main>
       </div>
     )
