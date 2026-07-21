@@ -3,6 +3,7 @@
 import { useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import { toast } from 'react-toastify'
+import { Truck } from 'lucide-react'
 import type { ProductDetail } from '@/domain/catalog/types'
 import { addToCart } from '@/app/(home)/carrinho/actions'
 import { useSelectedVariation } from './product-purchase-panel'
@@ -57,13 +58,15 @@ export default function PriceBox({ installments, freeShipping }: Props) {
             R$ {intPart}
             <sup className="text-base font-normal">,{cents}</sup>
           </p>
-          <p className="text-xs text-[var(--color-success-text)] mt-1">{installments}</p>
+          <p className="text-xs text-[var(--color-success-text)] mt-1">
+            {installments}
+          </p>
         </div>
       </div>
 
       {freeShipping && (
         <div className="flex items-center gap-2 bg-[#EAF3DE] text-[#3B6D11] rounded-md px-3 py-2 text-xs">
-          <i className="ti ti-truck text-sm" aria-hidden="true" />
+          <Truck size={14} aria-hidden="true" />
           <span>Frete grátis</span>
         </div>
       )}

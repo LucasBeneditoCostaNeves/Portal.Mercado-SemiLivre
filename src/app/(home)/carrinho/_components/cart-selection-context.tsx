@@ -17,7 +17,9 @@ type CartSelectionContextValue = {
   allSelected: (ids: string[]) => boolean
 }
 
-const CartSelectionContext = createContext<CartSelectionContextValue | null>(null)
+const CartSelectionContext = createContext<CartSelectionContextValue | null>(
+  null
+)
 
 export function CartSelectionProvider({
   children,
@@ -27,7 +29,7 @@ export function CartSelectionProvider({
   initialIds: string[]
 }) {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(
-    () => new Set(initialIds),
+    () => new Set(initialIds)
   )
 
   const toggleItem = useCallback((id: string) => {
@@ -52,17 +54,24 @@ export function CartSelectionProvider({
 
   const isSelected = useCallback(
     (id: string) => selectedIds.has(id),
-    [selectedIds],
+    [selectedIds]
   )
 
   const allSelected = useCallback(
     (ids: string[]) => ids.length > 0 && ids.every((id) => selectedIds.has(id)),
-    [selectedIds],
+    [selectedIds]
   )
 
   const value = useMemo(
-    () => ({ selectedIds, toggleItem, selectAll, clearAll, isSelected, allSelected }),
-    [selectedIds, toggleItem, selectAll, clearAll, isSelected, allSelected],
+    () => ({
+      selectedIds,
+      toggleItem,
+      selectAll,
+      clearAll,
+      isSelected,
+      allSelected,
+    }),
+    [selectedIds, toggleItem, selectAll, clearAll, isSelected, allSelected]
   )
 
   return (
@@ -74,6 +83,9 @@ export function CartSelectionProvider({
 
 export function useCartSelection() {
   const ctx = useContext(CartSelectionContext)
-  if (!ctx) throw new Error('useCartSelection must be used within CartSelectionProvider')
+  if (!ctx)
+    throw new Error(
+      'useCartSelection must be used within CartSelectionProvider'
+    )
   return ctx
 }

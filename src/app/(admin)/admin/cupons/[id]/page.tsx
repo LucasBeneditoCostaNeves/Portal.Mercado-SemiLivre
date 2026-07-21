@@ -1,9 +1,13 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { ArrowLeft } from 'lucide-react'
 import { getSession } from '@/lib/session'
 import { listCoupons } from '@/services/coupon.service'
 import { CouponForm } from '@/app/(fornecedor)/fornecedor/cupons/_components/coupon-form'
-import { updateAdminCouponAction, deactivateAdminCouponAction } from '../actions'
+import {
+  updateAdminCouponAction,
+  deactivateAdminCouponAction,
+} from '../actions'
 
 type Props = {
   params: Promise<{ id: string }>
@@ -34,7 +38,7 @@ export default async function AdminEditarCupomPage({ params }: Props) {
             href="/admin/cupons"
             className="text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] transition-colors"
           >
-            <i className="ti ti-arrow-left text-lg" aria-hidden="true" />
+            <ArrowLeft size={18} aria-hidden="true" />
           </Link>
           <h1 className="text-xl font-bold text-[var(--color-text-primary)]">
             Editar Cupom — {coupon.code}

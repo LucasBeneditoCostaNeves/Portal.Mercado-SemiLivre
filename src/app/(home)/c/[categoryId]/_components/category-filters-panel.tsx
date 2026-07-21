@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+import { Star, SlidersHorizontal, X } from 'lucide-react'
 
 type Props = {
   brands: string[]
@@ -32,12 +33,7 @@ export default function CategoryFiltersPanel({ brands }: Props) {
     Number(searchParams.get('minRating') ?? 0)
   )
   const [selectedBrands, setSelectedBrands] = useState<Set<string>>(
-    new Set(
-      searchParams
-        .get('brand')
-        ?.split(',')
-        .filter(Boolean) ?? []
-    )
+    new Set(searchParams.get('brand')?.split(',').filter(Boolean) ?? [])
   )
 
   useEffect(() => {
@@ -48,12 +44,7 @@ export default function CategoryFiltersPanel({ brands }: Props) {
     setMaxPrice(searchParams.get('maxPrice') ?? '')
     setMinRating(Number(searchParams.get('minRating') ?? 0))
     setSelectedBrands(
-      new Set(
-        searchParams
-          .get('brand')
-          ?.split(',')
-          .filter(Boolean) ?? []
-      )
+      new Set(searchParams.get('brand')?.split(',').filter(Boolean) ?? [])
     )
   }, [searchParams])
 
@@ -169,8 +160,10 @@ export default function CategoryFiltersPanel({ brands }: Props) {
               aria-label={`${star} estrela${star > 1 ? 's' : ''} ou mais`}
               className="text-xl leading-none"
             >
-              <i
-                className={`ti ${star <= minRating ? 'ti-star-filled' : 'ti-star'} text-[var(--color-brand)]`}
+              <Star
+                size={20}
+                fill={star <= minRating ? 'currentColor' : 'none'}
+                className="text-[var(--color-brand)]"
                 aria-hidden="true"
               />
             </button>
@@ -234,10 +227,7 @@ export default function CategoryFiltersPanel({ brands }: Props) {
           aria-label="Abrir filtros"
           className="relative flex items-center gap-2 h-9 px-4 border border-[var(--color-border)] rounded-lg text-sm text-[var(--color-text-primary)] hover:border-[var(--color-bg-elevated)] transition-colors"
         >
-          <i
-            className="ti ti-adjustments-horizontal text-base"
-            aria-hidden="true"
-          />
+          <SlidersHorizontal size={16} aria-hidden="true" />
           Filtros
           {activeFilterCount > 0 && (
             <span className="absolute -top-1.5 -right-1.5 bg-[var(--color-brand-dark)] text-[var(--color-brand)] text-[9px] font-medium w-4 h-4 rounded-full flex items-center justify-center">
@@ -271,7 +261,7 @@ export default function CategoryFiltersPanel({ brands }: Props) {
               aria-label="Fechar filtros"
               className="text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors"
             >
-              <i className="ti ti-x text-lg" aria-hidden="true" />
+              <X size={18} aria-hidden="true" />
             </button>
           </div>
           {panelContent}

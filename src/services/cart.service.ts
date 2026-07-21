@@ -5,7 +5,7 @@ const BASE_URL = process.env.NEXT_PUBLIC_API_URL
 export async function authenticatedFetch<T>(
   path: string,
   token: string,
-  options: RequestInit = {},
+  options: RequestInit = {}
 ): Promise<T> {
   const res = await fetch(`${BASE_URL}${path}`, {
     ...options,

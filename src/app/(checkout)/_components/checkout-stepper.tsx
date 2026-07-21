@@ -1,15 +1,27 @@
+import { Icon, type IconName } from '@/components/ui/icon'
+
 type Step = {
   label: string
   key: string
-  icon: string
-  doneIcon: string
+  icon: IconName
+  doneIcon: IconName
 }
 
 const STEPS: Step[] = [
-  { label: 'Carrinho', key: 'cart', icon: 'ti-shopping-cart', doneIcon: 'ti-check' },
-  { label: 'Endereço', key: 'address', icon: 'ti-user', doneIcon: 'ti-check' },
-  { label: 'Pagamento', key: 'payment', icon: 'ti-credit-card', doneIcon: 'ti-check' },
-  { label: 'Confirmação', key: 'confirmation', icon: 'ti-circle-check', doneIcon: 'ti-check' },
+  { label: 'Carrinho', key: 'cart', icon: 'shopping-cart', doneIcon: 'check' },
+  { label: 'Endereço', key: 'address', icon: 'user', doneIcon: 'check' },
+  {
+    label: 'Pagamento',
+    key: 'payment',
+    icon: 'credit-card',
+    doneIcon: 'check',
+  },
+  {
+    label: 'Confirmação',
+    key: 'confirmation',
+    icon: 'circle-check',
+    doneIcon: 'check',
+  },
 ]
 
 type Props = {
@@ -40,10 +52,7 @@ export function CheckoutStepper({ currentStep }: Props) {
                   ].join(' ')}
                   aria-current={isActive ? 'step' : undefined}
                 >
-                  <i
-                    className={`ti ${isDone ? step.doneIcon : step.icon}`}
-                    aria-hidden="true"
-                  />
+                  <Icon name={isDone ? step.doneIcon : step.icon} size={18} />
                 </div>
                 <span
                   className={[

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { ArrowLeft } from 'lucide-react'
 import { CouponForm } from '@/app/(fornecedor)/fornecedor/cupons/_components/coupon-form'
 import { createAdminCouponAction } from '../actions'
 
@@ -11,9 +12,11 @@ export default function AdminNovoCupomPage() {
             href="/admin/cupons"
             className="text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] transition-colors"
           >
-            <i className="ti ti-arrow-left text-lg" aria-hidden="true" />
+            <ArrowLeft size={18} aria-hidden="true" />
           </Link>
-          <h1 className="text-xl font-bold text-[var(--color-text-primary)]">Novo Cupom</h1>
+          <h1 className="text-xl font-bold text-[var(--color-text-primary)]">
+            Novo Cupom
+          </h1>
         </div>
 
         <div className="bg-white rounded-xl border border-[var(--color-border)] p-6">

@@ -19,10 +19,10 @@ export function CouponForm({
   submitLabel = 'Salvar Cupom',
 }: Props) {
   const [scope, setScope] = useState<CouponScope>(
-    initialData?.scope ?? 'seller',
+    initialData?.scope ?? 'seller'
   )
   const [discountType, setDiscountType] = useState<CouponDiscountType>(
-    initialData?.discountType ?? 'percentage',
+    initialData?.discountType ?? 'percentage'
   )
 
   const scopeOptions: Array<{ value: CouponScope; label: string }> = [
@@ -37,7 +37,10 @@ export function CouponForm({
     <form action={action} className="flex flex-col gap-5">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="code" className="text-sm text-[var(--color-text-secondary)]">
+          <label
+            htmlFor="code"
+            className="text-sm text-[var(--color-text-secondary)]"
+          >
             Código do cupom
           </label>
           <input
@@ -52,7 +55,10 @@ export function CouponForm({
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="scope" className="text-sm text-[var(--color-text-secondary)]">
+          <label
+            htmlFor="scope"
+            className="text-sm text-[var(--color-text-secondary)]"
+          >
             Escopo
           </label>
           <select
@@ -73,7 +79,10 @@ export function CouponForm({
 
       {scope === 'product' && (
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="productId" className="text-sm text-[var(--color-text-secondary)]">
+          <label
+            htmlFor="productId"
+            className="text-sm text-[var(--color-text-secondary)]"
+          >
             ID do produto
           </label>
           <input
@@ -90,14 +99,19 @@ export function CouponForm({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="discountType" className="text-sm text-[var(--color-text-secondary)]">
+          <label
+            htmlFor="discountType"
+            className="text-sm text-[var(--color-text-secondary)]"
+          >
             Tipo de desconto
           </label>
           <select
             id="discountType"
             name="discountType"
             value={discountType}
-            onChange={(e) => setDiscountType(e.target.value as CouponDiscountType)}
+            onChange={(e) =>
+              setDiscountType(e.target.value as CouponDiscountType)
+            }
             className="w-full px-4 py-3 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl text-sm text-[var(--color-text-primary)] focus:outline-none focus:ring-2 focus:ring-[#2D3277] transition"
           >
             <option value="percentage">Percentual (%)</option>
@@ -106,7 +120,10 @@ export function CouponForm({
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="discountValue" className="text-sm text-[var(--color-text-secondary)]">
+          <label
+            htmlFor="discountValue"
+            className="text-sm text-[var(--color-text-secondary)]"
+          >
             {discountType === 'percentage' ? 'Desconto (%)' : 'Desconto (R$)'}
           </label>
           <input
@@ -126,7 +143,10 @@ export function CouponForm({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="minOrderValue" className="text-sm text-[var(--color-text-secondary)]">
+          <label
+            htmlFor="minOrderValue"
+            className="text-sm text-[var(--color-text-secondary)]"
+          >
             Valor mínimo do pedido (opcional)
           </label>
           <input
@@ -143,7 +163,10 @@ export function CouponForm({
 
         {discountType === 'percentage' && (
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="maxDiscountValue" className="text-sm text-[var(--color-text-secondary)]">
+            <label
+              htmlFor="maxDiscountValue"
+              className="text-sm text-[var(--color-text-secondary)]"
+            >
               Teto de desconto em R$ (opcional)
             </label>
             <input
@@ -162,7 +185,10 @@ export function CouponForm({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="usageLimit" className="text-sm text-[var(--color-text-secondary)]">
+          <label
+            htmlFor="usageLimit"
+            className="text-sm text-[var(--color-text-secondary)]"
+          >
             Limite de usos total (opcional)
           </label>
           <input
@@ -178,7 +204,10 @@ export function CouponForm({
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="usageLimitPerUser" className="text-sm text-[var(--color-text-secondary)]">
+          <label
+            htmlFor="usageLimitPerUser"
+            className="text-sm text-[var(--color-text-secondary)]"
+          >
             Limite por usuário (opcional)
           </label>
           <input
@@ -196,7 +225,10 @@ export function CouponForm({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="startsAt" className="text-sm text-[var(--color-text-secondary)]">
+          <label
+            htmlFor="startsAt"
+            className="text-sm text-[var(--color-text-secondary)]"
+          >
             Início da validade
           </label>
           <input
@@ -210,7 +242,10 @@ export function CouponForm({
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="expiresAt" className="text-sm text-[var(--color-text-secondary)]">
+          <label
+            htmlFor="expiresAt"
+            className="text-sm text-[var(--color-text-secondary)]"
+          >
             Fim da validade (opcional)
           </label>
           <input

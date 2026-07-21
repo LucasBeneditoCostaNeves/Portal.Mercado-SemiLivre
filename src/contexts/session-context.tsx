@@ -11,7 +11,9 @@ export function SessionProvider({
   token: string | null
   children: React.ReactNode
 }) {
-  return <SessionContext.Provider value={token}>{children}</SessionContext.Provider>
+  return (
+    <SessionContext.Provider value={token}>{children}</SessionContext.Provider>
+  )
 }
 
 export function useSession(): string | null {

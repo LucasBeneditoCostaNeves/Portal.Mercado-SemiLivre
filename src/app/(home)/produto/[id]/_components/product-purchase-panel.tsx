@@ -10,10 +10,15 @@ type SelectedVariationContextValue = {
   selectVariation: (variationId: string) => void
 }
 
-const SelectedVariationContext = createContext<SelectedVariationContextValue | null>(null)
+const SelectedVariationContext =
+  createContext<SelectedVariationContextValue | null>(null)
 
 function pickInitialVariationId(variations: ProductVariationDetail[]) {
-  return variations.find((variation) => variation.quantity > 0)?.id ?? variations[0]?.id ?? ''
+  return (
+    variations.find((variation) => variation.quantity > 0)?.id ??
+    variations[0]?.id ??
+    ''
+  )
 }
 
 type Props = {
@@ -23,11 +28,11 @@ type Props = {
 
 export default function ProductPurchasePanel({ variations, children }: Props) {
   const [selectedVariationId, setSelectedVariationId] = useState(() =>
-    pickInitialVariationId(variations),
+    pickInitialVariationId(variations)
   )
 
   const selectedVariation = variations.find(
-    (variation) => variation.id === selectedVariationId,
+    (variation) => variation.id === selectedVariationId
   )
 
   return (
@@ -47,7 +52,9 @@ export default function ProductPurchasePanel({ variations, children }: Props) {
 export function useSelectedVariation() {
   const context = useContext(SelectedVariationContext)
   if (!context) {
-    throw new Error('useSelectedVariation must be used within ProductPurchasePanel')
+    throw new Error(
+      'useSelectedVariation must be used within ProductPurchasePanel'
+    )
   }
   return context
 }

@@ -1,4 +1,5 @@
 import { Suspense } from 'react'
+import { Sparkles } from 'lucide-react'
 import { getProductReviews } from '@/services/catalog.service'
 import ReviewAggregateBlock from './review-aggregate'
 import ReviewPhotosGallery from './review-photos-gallery'
@@ -50,7 +51,7 @@ export default async function ProductReviewsSection({
       {data.aggregate.aiSummary && (
         <div className="bg-[var(--color-bg-secondary)] rounded-xl p-4 flex flex-col gap-2">
           <div className="flex items-center gap-1.5 text-xs text-[#2D3277]">
-            <i className="ti ti-sparkles text-sm" aria-hidden="true" />
+            <Sparkles size={14} aria-hidden="true" />
             <span>Resumo de opiniões gerado por IA</span>
           </div>
           <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">

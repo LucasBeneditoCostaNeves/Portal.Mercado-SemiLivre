@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Ticket } from 'lucide-react'
 import { getSession } from '@/lib/session'
 import { decodeJwt } from '@/lib/jwt'
 import { listCoupons } from '@/services/coupon.service'
@@ -30,7 +31,9 @@ export default async function FornecedorCuponsPage() {
     <div className="min-h-screen bg-[var(--color-bg-secondary)]">
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
         <div className="flex items-center justify-between mb-6">
-          <h1 className="text-xl font-bold text-[var(--color-text-primary)]">Meus Cupons</h1>
+          <h1 className="text-xl font-bold text-[var(--color-text-primary)]">
+            Meus Cupons
+          </h1>
           <Link
             href="/fornecedor/cupons/novo"
             className="px-4 py-2 text-sm font-semibold rounded-lg bg-[#2D3277] text-white hover:opacity-90 transition-opacity"
@@ -41,7 +44,11 @@ export default async function FornecedorCuponsPage() {
 
         {coupons.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-24 gap-4 text-center bg-white rounded-xl border border-[var(--color-border)]">
-            <i className="ti ti-ticket text-5xl text-[var(--color-text-tertiary)]" aria-hidden="true" />
+            <Ticket
+              size={48}
+              className="text-[var(--color-text-tertiary)]"
+              aria-hidden="true"
+            />
             <p className="text-[var(--color-text-secondary)] text-sm">
               Você ainda não criou nenhum cupom.
             </p>
@@ -52,17 +59,24 @@ export default async function FornecedorCuponsPage() {
               <thead>
                 <tr className="border-b border-[var(--color-border)] text-[var(--color-text-tertiary)] text-xs uppercase tracking-wide">
                   <th className="text-left px-4 py-3 font-semibold">Código</th>
-                  <th className="text-left px-4 py-3 font-semibold">Desconto</th>
+                  <th className="text-left px-4 py-3 font-semibold">
+                    Desconto
+                  </th>
                   <th className="text-left px-4 py-3 font-semibold">Escopo</th>
                   <th className="text-left px-4 py-3 font-semibold">Usos</th>
-                  <th className="text-left px-4 py-3 font-semibold">Validade</th>
+                  <th className="text-left px-4 py-3 font-semibold">
+                    Validade
+                  </th>
                   <th className="text-left px-4 py-3 font-semibold">Status</th>
                   <th className="px-4 py-3" />
                 </tr>
               </thead>
               <tbody>
                 {coupons.map((coupon) => (
-                  <tr key={coupon.id} className="border-b border-[var(--color-border)] last:border-0">
+                  <tr
+                    key={coupon.id}
+                    className="border-b border-[var(--color-border)] last:border-0"
+                  >
                     <td className="px-4 py-3 font-mono font-semibold text-[var(--color-text-primary)]">
                       {coupon.code}
                     </td>

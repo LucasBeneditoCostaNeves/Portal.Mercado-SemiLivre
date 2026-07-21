@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { useState, useOptimistic, useTransition } from 'react'
+import { Tag, Trash2 } from 'lucide-react'
 import type { CartItem } from '@/types/cart'
 import { removeCartItem, updateCartItemQuantity } from '../actions'
 import { useCartSelection } from './cart-selection-context'
@@ -25,7 +26,8 @@ export function CartItemCard({ item }: Props) {
 
   const discount = Number(item.discountPercentage)
   const unitPrice = Number(item.price)
-  const discountedUnitPrice = discount > 0 ? unitPrice * (1 - discount / 100) : unitPrice
+  const discountedUnitPrice =
+    discount > 0 ? unitPrice * (1 - discount / 100) : unitPrice
   const totalPrice = discountedUnitPrice * optimisticQty
   const originalTotal = unitPrice * optimisticQty
 
@@ -82,7 +84,9 @@ export function CartItemCard({ item }: Props) {
           <p className="text-sm text-[var(--color-text-primary)] leading-snug line-clamp-2">
             {item.productTitle}
           </p>
-          <p className="text-xs text-[var(--color-text-secondary)]">{item.variationTitle}</p>
+          <p className="text-xs text-[var(--color-text-secondary)]">
+            {item.variationTitle}
+          </p>
 
           <div className="mt-1 flex flex-col gap-0.5">
             <div className="flex items-baseline gap-2">
@@ -132,7 +136,11 @@ export function CartItemCard({ item }: Props) {
         </p>
         <div className="flex flex-1 gap-2">
           <div className="relative flex-1">
-            <i className="ti ti-tag absolute left-2.5 top-1/2 -translate-y-1/2 text-sm text-[var(--color-text-tertiary)]" aria-hidden="true" />
+            <Tag
+              size={14}
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--color-text-tertiary)]"
+              aria-hidden="true"
+            />
             <input
               type="text"
               value={coupon}
@@ -154,7 +162,7 @@ export function CartItemCard({ item }: Props) {
             className="p-2 text-[var(--color-text-tertiary)] hover:text-red-500 disabled:opacity-40 transition-colors"
             aria-label="Remover item"
           >
-            <i className="ti ti-trash text-sm" aria-hidden="true" />
+            <Trash2 size={14} aria-hidden="true" />
           </button>
         </div>
       </div>

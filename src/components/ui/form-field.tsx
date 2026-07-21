@@ -36,7 +36,11 @@ export function FormField({
         className="w-full px-4 py-3 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand)] focus:border-transparent aria-[invalid=true]:border-red-500 aria-[invalid=true]:ring-red-500 transition"
       />
       {error && (
-        <p id={`${id}-error`} role="alert" className="text-xs text-[var(--color-danger-text)]">
+        <p
+          id={`${id}-error`}
+          role="alert"
+          className="text-xs text-[var(--color-danger-text)]"
+        >
           {error}
         </p>
       )}

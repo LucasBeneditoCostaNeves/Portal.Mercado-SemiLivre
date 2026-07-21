@@ -3,6 +3,7 @@ type SelectFieldProps = {
   name: string
   label: string
   error?: string
+  defaultValue?: string
   children: React.ReactNode
 }
 
@@ -11,6 +12,7 @@ export function SelectField({
   name,
   label,
   error,
+  defaultValue,
   children,
 }: SelectFieldProps) {
   return (
@@ -24,6 +26,7 @@ export function SelectField({
       <select
         id={id}
         name={name}
+        defaultValue={defaultValue}
         aria-describedby={error ? `${id}-error` : undefined}
         aria-invalid={!!error}
         className="w-full px-4 py-3 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl text-sm text-[var(--color-text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand)] focus:border-transparent aria-[invalid=true]:border-red-500 aria-[invalid=true]:ring-red-500 transition appearance-none"
@@ -31,7 +34,11 @@ export function SelectField({
         {children}
       </select>
       {error && (
-        <p id={`${id}-error`} role="alert" className="text-xs text-[var(--color-danger-text)]">
+        <p
+          id={`${id}-error`}
+          role="alert"
+          className="text-xs text-[var(--color-danger-text)]"
+        >
           {error}
         </p>
       )}

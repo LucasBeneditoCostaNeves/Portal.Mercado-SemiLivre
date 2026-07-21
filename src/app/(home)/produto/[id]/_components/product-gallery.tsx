@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { useState } from 'react'
+import { Smartphone } from 'lucide-react'
 
 type Props = {
   imageUrl: string
@@ -16,7 +17,6 @@ type MousePos = {
   h: number
 }
 
-const PLACEHOLDER_ICON = 'ti-device-mobile'
 const ZOOM_FACTOR = 3
 const LENS_SIZE = 160
 
@@ -61,8 +61,9 @@ export default function ProductGallery({ imageUrl, images, title }: Props) {
           ))
         ) : (
           <div className="w-12 h-12 bg-[var(--color-bg-secondary)] border border-[#2D3277] rounded-md flex items-center justify-center">
-            <i
-              className={`ti ${PLACEHOLDER_ICON} text-xl text-[var(--color-text-tertiary)]`}
+            <Smartphone
+              size={20}
+              className="text-[var(--color-text-tertiary)]"
               aria-hidden="true"
             />
           </div>
@@ -103,8 +104,9 @@ export default function ProductGallery({ imageUrl, images, title }: Props) {
             )}
           </>
         ) : (
-          <i
-            className={`ti ${PLACEHOLDER_ICON} text-[120px] text-[var(--color-text-tertiary)]`}
+          <Smartphone
+            size={120}
+            className="text-[var(--color-text-tertiary)]"
             aria-hidden="true"
           />
         )}

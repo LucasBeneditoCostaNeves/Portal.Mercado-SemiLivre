@@ -36,9 +36,10 @@ export default async function Home() {
         message="Não foi possível carregar seus favoritos agora."
       />
       <Navbar />
-      {/* <Subnav /> */}
+      <Subnav />
 
       <main className="flex-1 flex flex-col gap-5 px-6 lg:px-4 py-5 max-w-[1200px] mx-auto w-full">
+        <h1 className="sr-only">Mercado Semilivre</h1>
         <HeroBanner />
 
         <section>

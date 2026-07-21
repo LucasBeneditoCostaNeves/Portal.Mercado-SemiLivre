@@ -2,7 +2,11 @@ import { redirect } from 'next/navigation'
 import { getSession } from '@/lib/session'
 import { decodeJwt } from '@/lib/jwt'
 
-export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+export default async function AdminLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
   const token = await getSession()
 
   if (!token) {

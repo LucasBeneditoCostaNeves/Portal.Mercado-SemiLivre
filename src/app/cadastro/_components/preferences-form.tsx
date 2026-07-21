@@ -1,6 +1,7 @@
 'use client'
 
 import { useActionState, useEffect, useState } from 'react'
+import { MonitorSmartphone, Shirt, Sofa, Dumbbell } from 'lucide-react'
 import { savePreferences } from '../actions'
 import type { PreferencesFormState } from '@/domain/auth/types'
 
@@ -20,80 +21,25 @@ const CATEGORIES: Category[] = [
     id: 'eletronicos',
     label: 'Eletrônicos',
     subtitle: 'Smartphones, TVs e mais',
-    icon: (
-      <svg
-        width="28"
-        height="28"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <rect x="2" y="3" width="20" height="14" rx="2" />
-        <path d="M8 21h8M12 17v4" />
-      </svg>
-    ),
+    icon: <MonitorSmartphone size={28} strokeWidth={1.8} />,
   },
   {
     id: 'moda',
     label: 'Moda',
     subtitle: 'Roupas, calçados e acessórios',
-    icon: (
-      <svg
-        width="28"
-        height="28"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M20.38 3.46L16 2l-4 4-4-4-4.38 1.46A2 2 0 006 5.37V21a1 1 0 001 1h10a1 1 0 001-1V5.37a2 2 0 00-1.62-1.91z" />
-      </svg>
-    ),
+    icon: <Shirt size={28} strokeWidth={1.8} />,
   },
   {
     id: 'casa-decoracao',
     label: 'Casa e decoração',
     subtitle: 'Móveis, utensílios e objetos',
-    icon: (
-      <svg
-        width="28"
-        height="28"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z" />
-        <path d="M9 21V12h6v9" />
-      </svg>
-    ),
+    icon: <Sofa size={28} strokeWidth={1.8} />,
   },
   {
     id: 'esportes',
     label: 'Esportes',
     subtitle: 'Equipamentos e vestuário',
-    icon: (
-      <svg
-        width="28"
-        height="28"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <circle cx="12" cy="12" r="10" />
-        <path d="M4.93 4.93l4.24 4.24M14.83 14.83l4.24 4.24M14.83 9.17l4.24-4.24M14.83 9.17l-3.54 3.54M4.93 19.07l4.24-4.24" />
-      </svg>
-    ),
+    icon: <Dumbbell size={28} strokeWidth={1.8} />,
   },
 ]
 

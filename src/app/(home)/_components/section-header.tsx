@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
 
 type Props = {
   title: string
@@ -19,10 +20,10 @@ export default function SectionHeader({
       {href && (
         <Link
           href={href}
-          className="text-xs text-[#FFE600] hover:underline flex items-center gap-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-brand-dark)]"
+          className="text-xs text-[var(--color-brand-dark)] hover:underline flex items-center gap-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-brand-dark)]"
         >
           {linkLabel}
-          <i className="ti ti-arrow-right text-[11px]" aria-hidden="true" />
+          <ArrowRight size={11} aria-hidden="true" />
         </Link>
       )}
     </div>

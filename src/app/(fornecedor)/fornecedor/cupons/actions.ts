@@ -3,14 +3,23 @@
 import { redirect } from 'next/navigation'
 import { getSession } from '@/lib/session'
 import { decodeJwt } from '@/lib/jwt'
-import { createCoupon, updateCoupon, deleteCoupon } from '@/services/coupon.service'
+import {
+  createCoupon,
+  updateCoupon,
+  deleteCoupon,
+} from '@/services/coupon.service'
 import type { CreateCouponData } from '@/services/coupon.service'
 
 function parseFormData(formData: FormData, sellerId: string): CreateCouponData {
   const scope = formData.get('scope') as CreateCouponData['scope']
-  const discountType = formData.get('discountType') as CreateCouponData['discountType']
-  const productId = scope === 'product' ? (formData.get('productId') as string) : undefined
-  const usageLimit = formData.get('usageLimit') ? Number(formData.get('usageLimit')) : undefined
+  const discountType = formData.get(
+    'discountType'
+  ) as CreateCouponData['discountType']
+  const productId =
+    scope === 'product' ? (formData.get('productId') as string) : undefined
+  const usageLimit = formData.get('usageLimit')
+    ? Number(formData.get('usageLimit'))
+    : undefined
   const usageLimitPerUser = formData.get('usageLimitPerUser')
     ? Number(formData.get('usageLimitPerUser'))
     : undefined

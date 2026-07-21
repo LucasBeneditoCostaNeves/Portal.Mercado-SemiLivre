@@ -1,12 +1,6 @@
 'use client'
 
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import ProductCard from '@/app/(home)/_components/product-card'
 import type { Product } from '@/domain/catalog/types'
 import type { CategoryPageSearchParams } from '@/types/category'
@@ -95,17 +89,19 @@ export default function CategoryResultsClient({
 
   const brands = useMemo(
     () =>
-      [...new Set(items.map((i) => i.brand).filter(Boolean) as string[])].sort(),
+      [
+        ...new Set(items.map((i) => i.brand).filter(Boolean) as string[]),
+      ].sort(),
     [items]
   )
 
   const hasFilters = Boolean(
     searchParams.sort ||
-      searchParams.freeShipping ||
-      searchParams.minPrice ||
-      searchParams.maxPrice ||
-      searchParams.minRating ||
-      searchParams.brand
+    searchParams.freeShipping ||
+    searchParams.minPrice ||
+    searchParams.maxPrice ||
+    searchParams.minRating ||
+    searchParams.brand
   )
 
   return (
@@ -120,12 +116,12 @@ export default function CategoryResultsClient({
             <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
               {items.map((product) => (
                 <ProductCard
-                    key={product.id}
-                    product={product}
-                    sourcePage="category"
-                    initialIsFavorite={product.id in favoritesMap}
-                    initialFavoriteId={favoritesMap[product.id] ?? null}
-                  />
+                  key={product.id}
+                  product={product}
+                  sourcePage="category"
+                  initialIsFavorite={product.id in favoritesMap}
+                  initialFavoriteId={favoritesMap[product.id] ?? null}
+                />
               ))}
               {isLoadingMore &&
                 Array.from({ length: 4 }).map((_, i) => (

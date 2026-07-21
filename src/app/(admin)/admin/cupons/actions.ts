@@ -8,11 +8,18 @@ import type { CreateCouponData } from '@/services/coupon.service'
 
 function parseFormData(formData: FormData, adminId: string): CreateCouponData {
   const scope = formData.get('scope') as CreateCouponData['scope']
-  const discountType = formData.get('discountType') as CreateCouponData['discountType']
-  const productId = scope === 'product' ? (formData.get('productId') as string) : undefined
+  const discountType = formData.get(
+    'discountType'
+  ) as CreateCouponData['discountType']
+  const productId =
+    scope === 'product' ? (formData.get('productId') as string) : undefined
   const sellerId =
-    scope !== 'global' ? (formData.get('sellerId') as string | null) ?? undefined : undefined
-  const usageLimit = formData.get('usageLimit') ? Number(formData.get('usageLimit')) : undefined
+    scope !== 'global'
+      ? ((formData.get('sellerId') as string | null) ?? undefined)
+      : undefined
+  const usageLimit = formData.get('usageLimit')
+    ? Number(formData.get('usageLimit'))
+    : undefined
   const usageLimitPerUser = formData.get('usageLimitPerUser')
     ? Number(formData.get('usageLimitPerUser'))
     : undefined

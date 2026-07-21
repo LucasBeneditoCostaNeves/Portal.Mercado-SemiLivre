@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
+import { Star, Truck, SlidersHorizontal, X } from 'lucide-react'
 import type { FilterState } from '@/types/search'
 
 type Props = {
@@ -28,8 +29,14 @@ function StarRating({
           aria-pressed={value >= star}
           className="text-lg leading-none transition-colors"
         >
-          <i
-            className={`ti ${value >= star ? 'ti-star-filled text-[var(--color-brand)]' : 'ti-star text-[var(--color-text-secondary)]'}`}
+          <Star
+            size={18}
+            fill={value >= star ? 'currentColor' : 'none'}
+            className={
+              value >= star
+                ? 'text-[var(--color-brand)]'
+                : 'text-[var(--color-text-secondary)]'
+            }
           />
         </button>
       ))}
@@ -115,7 +122,7 @@ function FilterContent({
             className="rounded accent-[var(--color-brand)]"
           />
           <span className="text-sm text-[var(--color-text-primary)] flex items-center gap-1">
-            <i className="ti ti-truck text-[var(--color-success-text)] text-xs" />
+            <Truck size={12} className="text-[var(--color-success-text)]" />
             Frete grátis
           </span>
         </label>
@@ -167,7 +174,10 @@ function FilterContent({
           </span>
           <div className="flex flex-col gap-1.5 max-h-40 overflow-y-auto">
             {availableBrands.map((brand) => (
-              <label key={brand} className="flex items-center gap-2 cursor-pointer">
+              <label
+                key={brand}
+                className="flex items-center gap-2 cursor-pointer"
+              >
                 <input
                   type="checkbox"
                   checked={filters.brands.includes(brand)}
@@ -190,7 +200,10 @@ function FilterContent({
           </span>
           <div className="flex flex-col gap-1.5 max-h-40 overflow-y-auto">
             {availableCategories.map((cat) => (
-              <label key={cat} className="flex items-center gap-2 cursor-pointer">
+              <label
+                key={cat}
+                className="flex items-center gap-2 cursor-pointer"
+              >
                 <input
                   type="checkbox"
                   checked={filters.categories.includes(cat)}
@@ -309,7 +322,7 @@ export default function FiltersPanel({
           onClick={() => setDrawerOpen(true)}
           className="relative flex items-center gap-2 px-4 py-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] text-sm text-[var(--color-text-primary)]"
         >
-          <i className="ti ti-adjustments-horizontal text-base" />
+          <SlidersHorizontal size={16} />
           Filtros
           {activeCount > 0 && (
             <span className="absolute -top-1.5 -right-1.5 bg-[var(--color-brand)] text-zinc-900 text-[10px] font-medium w-4 h-4 rounded-full flex items-center justify-center">
@@ -336,7 +349,7 @@ export default function FiltersPanel({
                 className="absolute top-4 right-4 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
                 aria-label="Fechar filtros"
               >
-                <i className="ti ti-x text-lg" />
+                <X size={18} />
               </button>
               <FilterContent {...filterContentProps} />
             </div>

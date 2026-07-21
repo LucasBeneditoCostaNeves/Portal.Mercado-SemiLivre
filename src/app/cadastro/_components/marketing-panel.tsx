@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { Check, ShieldCheck } from 'lucide-react'
 import { FeatureIcon } from './feature-icon'
 
 type MarketingPanelProps = {
@@ -89,18 +90,7 @@ function Step2Content() {
           className="w-9 h-9 rounded-full bg-[var(--color-brand-dark)] flex items-center justify-center shrink-0 mt-0.5"
           aria-hidden="true"
         >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="white"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-          </svg>
+          <ShieldCheck size={18} className="text-white" />
         </div>
         <p className="text-sm text-[var(--color-brand-dark)] leading-relaxed">
           Seus dados são criptografados e nunca serão compartilhados com
@@ -143,18 +133,7 @@ function Step3Content() {
               aria-hidden="true"
             >
               {done && (
-                <svg
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="white"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
+                <Check size={12} strokeWidth={3} className="text-white" />
               )}
             </div>
             <span
