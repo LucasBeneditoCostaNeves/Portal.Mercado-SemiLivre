@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { maskCep } from '@/lib/masks'
+import { useCepLookup } from '@/hooks/use-cep-lookup'
 import { updateAddressAction } from '../actions'
 import type { Address, CreateAddressPayload } from '@/types/address'
 
@@ -65,10 +66,21 @@ export function EditAddressModal({ address, onClose, onSuccess }: Props) {
     }
   }, [address])
 
+  const { lookup: lookupCep, loading: cepLoading, error: cepError } =
+    useCepLookup((data) => {
+      setForm((prev) => ({
+        ...prev,
+        street: data.street,
+        city: data.city,
+        state: data.state,
+      }))
+    })
+
   function handleChange(field: keyof CreateAddressPayload, value: string) {
     const masked = field === 'cep' ? maskCep(value) : value
     setForm((prev) => ({ ...prev, [field]: masked }))
     if (errors[field]) setErrors((prev) => ({ ...prev, [field]: undefined }))
+    if (field === 'cep') lookupCep(masked)
   }
 
   function validate(): boolean {
@@ -147,15 +159,20 @@ export function EditAddressModal({ address, onClose, onSuccess }: Props) {
         )}
 
         <div className="grid grid-cols-2 gap-3">
-          <Field label="CEP" error={errors.cep} required>
+          <Field label="CEP" error={errors.cep ?? cepError ?? undefined} required>
             <input
               type="text"
               value={form.cep}
               onChange={(e) => handleChange('cep', e.target.value)}
               placeholder="00000-000"
               maxLength={9}
-              className={inputCn(!!errors.cep)}
+              className={inputCn(!!errors.cep || !!cepError)}
             />
+            {cepLoading && (
+              <p className="text-xs text-[var(--color-text-tertiary)]">
+                Buscando CEP...
+              </p>
+            )}
           </Field>
           <Field label="Número" error={errors.number} required>
             <input

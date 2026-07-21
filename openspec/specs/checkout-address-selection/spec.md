@@ -60,6 +60,10 @@ A página SHALL permitir que o usuário adicione um novo endereço sem sair do f
 - **WHEN** o modal de novo endereço é exibido
 - **THEN** o formulário contém os campos: CEP (com máscara), logradouro, número, complemento (opcional), cidade e estado
 
+#### Scenario: Autopreenchimento de endereço a partir do CEP
+- **WHEN** o usuário informa um CEP válido de 8 dígitos no formulário de novo endereço
+- **THEN** os campos logradouro, cidade e estado são preenchidos automaticamente, permanecendo editáveis, enquanto número e complemento continuam manuais
+
 #### Scenario: Submissão bem-sucedida de novo endereço
 - **WHEN** o usuário preenche todos os campos obrigatórios e submete o formulário
 - **THEN** o endereço é salvo via API, o modal é fechado, a lista de endereços é atualizada e o novo endereço é pré-selecionado automaticamente
