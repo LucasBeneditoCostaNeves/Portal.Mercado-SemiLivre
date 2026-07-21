@@ -8,6 +8,7 @@ import { FormField } from '@/components/ui/form-field'
 import { SelectField } from '@/components/ui/select-field'
 import { BR_STATES } from '@/constants/brazil'
 import { maskCep, maskCpf, maskDate, maskPhone } from '@/lib/masks'
+import { useCepLookup } from '@/hooks/use-cep-lookup'
 
 const INITIAL_STATE: PersonalDataFormState = {}
 
@@ -49,6 +50,19 @@ export function PersonalDataForm({ onBack, onSuccess }: Props) {
   const [birthDate, setBirthDate] = useState('')
   const [phone, setPhone] = useState('')
   const [cep, setCep] = useState('')
+  const [street, setStreet] = useState('')
+  const [city, setCity] = useState('')
+  const [uf, setUf] = useState('')
+
+  const {
+    lookup: lookupCep,
+    loading: cepLoading,
+    error: cepError,
+  } = useCepLookup((data) => {
+    setStreet(data.street)
+    setCity(data.city)
+    setUf(data.state)
+  })
 
   useEffect(() => {
     if (state.success) onSuccess()
@@ -188,18 +202,29 @@ export function PersonalDataForm({ onBack, onSuccess }: Props) {
               placeholder="00000-000"
               autoComplete="postal-code"
               value={cep}
-              onChange={(e) => setCep(maskCep(e.target.value))}
-              aria-describedby={state.errors?.cep ? 'cep-error' : undefined}
-              aria-invalid={!!state.errors?.cep}
+              onChange={(e) => {
+                const masked = maskCep(e.target.value)
+                setCep(masked)
+                lookupCep(masked)
+              }}
+              aria-describedby={
+                state.errors?.cep || cepError ? 'cep-error' : undefined
+              }
+              aria-invalid={!!state.errors?.cep || !!cepError}
               className={inputCls}
             />
-            {state.errors?.cep && (
+            {cepLoading && (
+              <p className="text-xs text-[var(--color-text-secondary)]">
+                Buscando CEP...
+              </p>
+            )}
+            {(state.errors?.cep || cepError) && (
               <p
                 id="cep-error"
                 role="alert"
                 className="text-xs text-[var(--color-danger-text)]"
               >
-                {state.errors.cep[0]}
+                {state.errors?.cep?.[0] ?? cepError}
               </p>
             )}
           </div>
@@ -209,13 +234,15 @@ export function PersonalDataForm({ onBack, onSuccess }: Props) {
             name="state"
             label="Estado"
             error={state.errors?.state?.[0]}
+            value={uf}
+            onChange={setUf}
           >
             <option value="" disabled>
               UF
             </option>
-            {BR_STATES.map((uf) => (
-              <option key={uf} value={uf}>
-                {uf}
+            {BR_STATES.map((option) => (
+              <option key={option} value={option}>
+                {option}
               </option>
             ))}
           </SelectField>
@@ -228,6 +255,8 @@ export function PersonalDataForm({ onBack, onSuccess }: Props) {
           placeholder="São Paulo"
           autoComplete="address-level2"
           error={state.errors?.city?.[0]}
+          value={city}
+          onChange={setCity}
         />
 
         <div className="grid grid-cols-[2fr_1fr_1fr] gap-3">
@@ -238,6 +267,8 @@ export function PersonalDataForm({ onBack, onSuccess }: Props) {
             placeholder="Rua das Flores"
             autoComplete="street-address"
             error={state.errors?.street?.[0]}
+            value={street}
+            onChange={setStreet}
           />
           <FormField
             id="number"
