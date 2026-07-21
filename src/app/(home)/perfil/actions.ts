@@ -4,12 +4,19 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { isAdult, isValidCpf } from '@/domain/auth/validators'
 import type { ProfileFormState } from '@/domain/auth/types'
+import { validateAvatarFile } from '@/lib/avatar-file'
 import { getSession } from '@/lib/session'
+import { removeAvatar, uploadAvatar } from '@/services/avatar.service'
 import {
   createPersonalData,
   updatePersonalData,
 } from '@/services/personal-data.service'
 import { GENDERS, type Gender } from '@/types/personal-data'
+
+export type AvatarActionState = {
+  avatarUrl?: string | null
+  error?: string
+}
 
 function toIsoDate(brDate: string): string {
   const [day, month, year] = brDate.split('/')
@@ -80,4 +87,44 @@ export async function updateProfile(
 
   revalidatePath('/perfil')
   return { success: true, message: 'Dados atualizados com sucesso.' }
+}
+
+export async function updateAvatar(
+  _prevState: AvatarActionState,
+  formData: FormData
+): Promise<AvatarActionState> {
+  const file = formData.get('avatar')
+  if (!(file instanceof File) || file.size === 0) {
+    return { error: 'Selecione uma imagem para enviar.' }
+  }
+
+  const validationError = validateAvatarFile(file)
+  if (validationError) return { error: validationError }
+
+  const token = await getSession()
+  if (!token) redirect('/login')
+
+  try {
+    const { avatarUrl } = await uploadAvatar(token, file)
+    revalidatePath('/perfil')
+    return { avatarUrl }
+  } catch {
+    return { error: 'Erro ao enviar a imagem. Tente novamente.' }
+  }
+}
+
+export async function deleteAvatar(
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  _prevState: AvatarActionState
+): Promise<AvatarActionState> {
+  const token = await getSession()
+  if (!token) redirect('/login')
+
+  try {
+    await removeAvatar(token)
+    revalidatePath('/perfil')
+    return { avatarUrl: null }
+  } catch {
+    return { error: 'Erro ao remover a imagem. Tente novamente.' }
+  }
 }

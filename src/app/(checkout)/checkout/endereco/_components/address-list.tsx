@@ -39,10 +39,14 @@ export function AddressList({
 
   function handleContinue() {
     if (!selectedId) return
+    const address = addresses.find((a) => a.id === selectedId)
+    if (!address) return
+
     const params = new URLSearchParams()
     params.set('addressId', selectedId)
+    params.set('cep', address.cep)
     if (cartItemIds.length > 0) params.set('itens', cartItemIds.join(','))
-    router.push(`/checkout/pagamento?${params.toString()}`)
+    router.push(`/checkout/frete?${params.toString()}`)
   }
 
   return (

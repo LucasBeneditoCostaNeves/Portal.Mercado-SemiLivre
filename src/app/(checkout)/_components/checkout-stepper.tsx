@@ -10,6 +10,7 @@ type Step = {
 const STEPS: Step[] = [
   { label: 'Carrinho', key: 'cart', icon: 'shopping-cart', doneIcon: 'check' },
   { label: 'Endereço', key: 'address', icon: 'user', doneIcon: 'check' },
+  { label: 'Frete', key: 'shipping', icon: 'truck', doneIcon: 'check' },
   {
     label: 'Pagamento',
     key: 'payment',
@@ -25,7 +26,7 @@ const STEPS: Step[] = [
 ]
 
 type Props = {
-  currentStep: 'cart' | 'address' | 'payment' | 'confirmation'
+  currentStep: 'cart' | 'address' | 'shipping' | 'payment' | 'confirmation'
 }
 
 export function CheckoutStepper({ currentStep }: Props) {

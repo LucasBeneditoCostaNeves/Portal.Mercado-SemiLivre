@@ -7,6 +7,7 @@ import { decodeJwt } from '@/lib/jwt'
 import { getSession } from '@/lib/session'
 import { getCart } from '@/services/cart.service'
 import { fetchSearchHistory } from '@/services/history.service'
+import { getCurrentUser } from '@/services/user.service'
 import { AccountMenu } from './account-menu'
 import { SearchForm } from './search-form'
 
@@ -76,8 +77,15 @@ async function UserButton() {
   const payload = decodeJwt(token)
   const name = typeof payload?.name === 'string' ? payload.name : null
   const initial = name ? name.charAt(0).toUpperCase() : null
+  const currentUser = await getCurrentUser(token).catch(() => null)
 
-  return <AccountMenu name={name} initial={initial} />
+  return (
+    <AccountMenu
+      name={name}
+      initial={initial}
+      avatarUrl={currentUser?.avatarUrl ?? null}
+    />
+  )
 }
 
 export default async function Navbar() {

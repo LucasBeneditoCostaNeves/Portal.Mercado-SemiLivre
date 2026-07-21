@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import { decodeJwt } from '@/lib/jwt'
 import { getSession } from '@/lib/session'
 import { getPersonalData } from '@/services/personal-data.service'
+import { getCurrentUser } from '@/services/user.service'
 import Navbar from '../_components/navbar'
 import { ProfileForm } from './_components/profile-form'
 
@@ -20,6 +21,7 @@ export default async function PerfilPage() {
   const email = typeof payload?.email === 'string' ? payload.email : null
 
   const personalData = await getPersonalData(token)
+  const currentUser = await getCurrentUser(token).catch(() => null)
 
   return (
     <>
@@ -61,7 +63,11 @@ export default async function PerfilPage() {
             <h2 className="text-base font-semibold text-[var(--color-text-primary)] mb-4">
               Dados pessoais
             </h2>
-            <ProfileForm personalData={personalData} />
+            <ProfileForm
+              personalData={personalData}
+              name={name}
+              avatarUrl={currentUser?.avatarUrl ?? null}
+            />
           </div>
         </main>
       </div>

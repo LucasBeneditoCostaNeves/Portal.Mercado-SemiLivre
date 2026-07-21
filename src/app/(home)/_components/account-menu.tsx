@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { Icon } from '@/components/ui/icon'
@@ -11,9 +12,10 @@ const navLinkClass =
 type Props = {
   name: string | null
   initial: string | null
+  avatarUrl: string | null
 }
 
-export function AccountMenu({ name, initial }: Props) {
+export function AccountMenu({ name, initial, avatarUrl }: Props) {
   const [open, setOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -52,8 +54,19 @@ export function AccountMenu({ name, initial }: Props) {
         aria-expanded={open}
         className={navLinkClass}
       >
-        <span className="w-7 h-7 rounded-full bg-[var(--color-white)] text-[var(--color-brand-black)] flex items-center justify-center text-sm font-bold">
-          {initial ?? <Icon name="user" className="text-base" />}
+        <span className="w-7 h-7 rounded-full bg-[var(--color-white)] text-[var(--color-brand-black)] flex items-center justify-center text-sm font-bold overflow-hidden">
+          {avatarUrl ? (
+            <Image
+              src={avatarUrl}
+              alt=""
+              width={28}
+              height={28}
+              className="w-full h-full object-cover"
+              unoptimized
+            />
+          ) : (
+            (initial ?? <Icon name="user" className="text-base" />)
+          )}
         </span>
         <span className="text-[11px] font-medium whitespace-nowrap">
           Minha conta
