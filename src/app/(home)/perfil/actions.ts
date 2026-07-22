@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation'
 import { isAdult, isValidCpf } from '@/domain/auth/validators'
 import type { ProfileFormState } from '@/domain/auth/types'
 import { validateAvatarFile } from '@/lib/avatar-file'
+import { resolveMediaUrl } from '@/lib/media-url'
 import { getSession } from '@/lib/session'
 import { removeAvatar, uploadAvatar } from '@/services/avatar.service'
 import {
@@ -107,7 +108,7 @@ export async function updateAvatar(
   try {
     const { avatarUrl } = await uploadAvatar(token, file)
     revalidatePath('/perfil')
-    return { avatarUrl }
+    return { avatarUrl: resolveMediaUrl(avatarUrl) }
   } catch {
     return { error: 'Erro ao enviar a imagem. Tente novamente.' }
   }
