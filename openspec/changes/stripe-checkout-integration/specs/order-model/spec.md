@@ -1,15 +1,15 @@
 ## ADDED Requirements
 
 ### Requirement: Persistir pedido com snapshot dos itens
-O sistema SHALL criar um `Order` com `OrderItems` que armazenam snapshot dos dados do produto no momento da compra.
+A API (Prisma, `prisma/schema/order.prisma`) SHALL definir um `Order` com `OrderItems` que armazenam snapshot dos dados do produto no momento da compra.
 
 #### Scenario: Order criado com todos os campos obrigatórios
 - **WHEN** o webhook confirma o pagamento
-- **THEN** o `Order` é criado com `id`, `userId`, `stripeSessionId`, `status: PAID`, `totalAmount` (em centavos) e `createdAt`
+- **THEN** o `Order` é criado com `id`, `userId`, `stripeSessionId`, `status: PAID`, `shippingCarrier`, `shippingService`, `shippingPrice` (em centavos), `totalAmount` (itens + frete, em centavos) e `createdAt`
 
 #### Scenario: OrderItems armazenam snapshot dos dados do produto
 - **WHEN** os `OrderItems` são criados
-- **THEN** cada item contém `productId`, `variantId` (se aplicável), `title`, `imageUrl`, `quantity` e `unitPrice` (em centavos) — sem dependência de FK para o produto
+- **THEN** cada item contém `productVariationId`, `title`, `imageUrl`, `quantity` e `unitPrice` (em centavos) — sem dependência de FK para o produto ou a variação
 
 #### Scenario: stripeSessionId é único por Order
 - **WHEN** um `Order` é criado
