@@ -50,7 +50,7 @@ export function CouponForm({
             required
             defaultValue={initialData?.code}
             placeholder="EX: PROMO10"
-            className="w-full px-4 py-3 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl text-sm uppercase font-mono text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[#2D3277] transition"
+            className="w-full px-4 py-3 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl text-sm uppercase font-mono text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-dark)] transition"
           />
         </div>
 
@@ -66,7 +66,7 @@ export function CouponForm({
             name="scope"
             value={scope}
             onChange={(e) => setScope(e.target.value as CouponScope)}
-            className="w-full px-4 py-3 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl text-sm text-[var(--color-text-primary)] focus:outline-none focus:ring-2 focus:ring-[#2D3277] transition"
+            className="w-full px-4 py-3 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl text-sm text-[var(--color-text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-dark)] transition"
           >
             {scopeOptions.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -92,7 +92,7 @@ export function CouponForm({
             required
             defaultValue={initialData?.productId}
             placeholder="ID do produto"
-            className="w-full px-4 py-3 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[#2D3277] transition"
+            className="w-full px-4 py-3 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-dark)] transition"
           />
         </div>
       )}
@@ -112,7 +112,7 @@ export function CouponForm({
             onChange={(e) =>
               setDiscountType(e.target.value as CouponDiscountType)
             }
-            className="w-full px-4 py-3 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl text-sm text-[var(--color-text-primary)] focus:outline-none focus:ring-2 focus:ring-[#2D3277] transition"
+            className="w-full px-4 py-3 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl text-sm text-[var(--color-text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-dark)] transition"
           >
             <option value="percentage">Percentual (%)</option>
             <option value="fixed">Valor fixo (R$)</option>
@@ -131,12 +131,12 @@ export function CouponForm({
             name="discountValue"
             type="number"
             required
-            min={0.01}
+            min={discountType === 'percentage' ? 1 : 0.01}
             step={discountType === 'percentage' ? 1 : 0.01}
             max={discountType === 'percentage' ? 100 : undefined}
             defaultValue={initialData?.discountValue}
             placeholder={discountType === 'percentage' ? '10' : '50.00'}
-            className="w-full px-4 py-3 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[#2D3277] transition"
+            className="w-full px-4 py-3 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-dark)] transition"
           />
         </div>
       </div>
@@ -157,7 +157,7 @@ export function CouponForm({
             step={0.01}
             defaultValue={initialData?.minOrderValue}
             placeholder="0.00"
-            className="w-full px-4 py-3 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[#2D3277] transition"
+            className="w-full px-4 py-3 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-dark)] transition"
           />
         </div>
 
@@ -177,7 +177,7 @@ export function CouponForm({
               step={0.01}
               defaultValue={initialData?.maxDiscountValue}
               placeholder="0.00"
-              className="w-full px-4 py-3 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[#2D3277] transition"
+              className="w-full px-4 py-3 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-dark)] transition"
             />
           </div>
         )}
@@ -199,7 +199,7 @@ export function CouponForm({
             step={1}
             defaultValue={initialData?.usageLimit}
             placeholder="Ilimitado"
-            className="w-full px-4 py-3 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[#2D3277] transition"
+            className="w-full px-4 py-3 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-dark)] transition"
           />
         </div>
 
@@ -218,7 +218,7 @@ export function CouponForm({
             step={1}
             defaultValue={initialData?.usageLimitPerUser}
             placeholder="Ilimitado"
-            className="w-full px-4 py-3 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[#2D3277] transition"
+            className="w-full px-4 py-3 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-dark)] transition"
           />
         </div>
       </div>
@@ -237,7 +237,7 @@ export function CouponForm({
             type="datetime-local"
             required
             defaultValue={initialData?.startsAt?.slice(0, 16)}
-            className="w-full px-4 py-3 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl text-sm text-[var(--color-text-primary)] focus:outline-none focus:ring-2 focus:ring-[#2D3277] transition"
+            className="w-full px-4 py-3 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl text-sm text-[var(--color-text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-dark)] transition"
           />
         </div>
 
@@ -253,14 +253,14 @@ export function CouponForm({
             name="expiresAt"
             type="datetime-local"
             defaultValue={initialData?.expiresAt?.slice(0, 16)}
-            className="w-full px-4 py-3 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl text-sm text-[var(--color-text-primary)] focus:outline-none focus:ring-2 focus:ring-[#2D3277] transition"
+            className="w-full px-4 py-3 bg-[var(--color-bg-secondary)] border border-[var(--color-border)] rounded-xl text-sm text-[var(--color-text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-brand-dark)] transition"
           />
         </div>
       </div>
 
       <button
         type="submit"
-        className="w-full py-3.5 rounded-xl bg-[#2D3277] text-white font-bold text-sm hover:opacity-90 transition-opacity"
+        className="press-feedback w-full py-3.5 rounded-xl bg-[var(--color-brand-dark)] text-white font-bold text-sm hover:brightness-110 hover:shadow-lg transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-brand-dark)]"
       >
         {submitLabel}
       </button>

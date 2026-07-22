@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation'
 import { getSession } from '@/lib/session'
 import { getCart } from '@/services/cart.service'
 import { getAddresses } from '@/services/address.service'
+import { validateCoupon } from '@/services/coupon.service'
 import { CheckoutStepper } from '@/app/(checkout)/_components/checkout-stepper'
 import { PaymentSubmitButton } from './_components/payment-submit-button'
 
@@ -13,6 +14,7 @@ type Props = {
     shippingDeliveryDays?: string
     shippingPrice?: string
     itens?: string
+    coupon?: string
   }>
 }
 
@@ -31,6 +33,7 @@ export default async function CheckoutPaymentPage({ searchParams }: Props) {
     shippingDeliveryDays,
     shippingPrice,
     itens,
+    coupon,
   } = await searchParams
 
   if (!addressId || !shippingCarrier || !shippingService || !shippingPrice) {
@@ -47,7 +50,12 @@ export default async function CheckoutPaymentPage({ searchParams }: Props) {
   const address = addresses.find((a) => a.id === addressId)
 
   const itemsTotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0)
-  const total = itemsTotal + shippingPriceNumber
+
+  const appliedCoupon = coupon
+    ? await validateCoupon({ code: coupon, cartItemIds }, token).catch(() => null)
+    : null
+
+  const total = itemsTotal + shippingPriceNumber - (appliedCoupon?.discountAmount ?? 0)
 
   return (
     <main className="max-w-xl mx-auto px-4 sm:px-6 py-10 flex flex-col gap-8">
@@ -104,6 +112,12 @@ export default async function CheckoutPaymentPage({ searchParams }: Props) {
             </span>
             <span>{formatCurrency(shippingPriceNumber)}</span>
           </div>
+          {appliedCoupon && (
+            <div className="flex justify-between text-emerald-600">
+              <span>Cupom ({appliedCoupon.code})</span>
+              <span>− {formatCurrency(appliedCoupon.discountAmount)}</span>
+            </div>
+          )}
           <div className="flex justify-between font-bold text-base text-[var(--color-text-primary)] pt-1">
             <span>Total</span>
             <span>{formatCurrency(total)}</span>
@@ -124,6 +138,7 @@ export default async function CheckoutPaymentPage({ searchParams }: Props) {
           shippingCarrier,
           shippingService,
           shippingPrice: shippingPriceNumber,
+          couponCode: appliedCoupon?.code,
         }}
       />
     </main>

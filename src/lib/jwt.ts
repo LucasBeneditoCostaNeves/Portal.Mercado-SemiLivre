@@ -1,7 +1,9 @@
 type JwtPayload = {
   sub?: string
-  role?: string
-  sellerId?: string
+  email?: string
+  name?: string
+  createdAt?: string
+  profileId?: string
   exp?: number
   [key: string]: unknown
 }

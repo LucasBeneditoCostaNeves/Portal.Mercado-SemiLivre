@@ -5,14 +5,14 @@ import { CheckoutStepper } from '@/app/(checkout)/_components/checkout-stepper'
 import { AddressList } from './_components/address-list'
 
 type Props = {
-  searchParams: Promise<{ itens?: string }>
+  searchParams: Promise<{ itens?: string; coupon?: string }>
 }
 
 export default async function CheckoutAddressPage({ searchParams }: Props) {
   const token = await getSession()
   if (!token) redirect('/login')
 
-  const { itens } = await searchParams
+  const { itens, coupon } = await searchParams
   const cartItemIds = itens ? itens.split(',').filter(Boolean) : []
 
   const addresses = await getAddresses(token)
@@ -32,7 +32,7 @@ export default async function CheckoutAddressPage({ searchParams }: Props) {
         </p>
       </div>
 
-      <AddressList addresses={addresses} cartItemIds={cartItemIds} />
+      <AddressList addresses={addresses} cartItemIds={cartItemIds} coupon={coupon} />
     </main>
   )
 }

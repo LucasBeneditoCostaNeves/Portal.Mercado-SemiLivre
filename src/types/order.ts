@@ -26,6 +26,7 @@ export type CreateCheckoutSessionPayload = {
   shippingCarrier: string
   shippingService: string
   shippingPrice: number
+  couponCode?: string
 }
 
 export type CheckoutSession = {

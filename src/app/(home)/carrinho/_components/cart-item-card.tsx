@@ -72,6 +72,7 @@ export function CartItemCard({ item }: Props) {
             fill
             className="object-contain"
             sizes="96px"
+            unoptimized
           />
           {discount > 0 && (
             <span className="absolute top-1 left-1 bg-[#E53935] text-white text-[10px] font-bold px-1.5 py-0.5 rounded">

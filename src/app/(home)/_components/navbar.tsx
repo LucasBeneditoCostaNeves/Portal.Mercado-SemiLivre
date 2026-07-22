@@ -40,7 +40,7 @@ async function CartBadge() {
     if (total === 0) return null
 
     return (
-      <span className="absolute -top-1.5 -right-2 bg-[var(--color-brand-dark)] text-[var(--color-brand)] text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center leading-none">
+      <span className="absolute -top-1.5 -right-2 bg-[var(--color-brand-dark)] text-[var(--color-brand)] text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center leading-none animate-badge-pop">
         {total > 99 ? '99+' : total}
       </span>
     )

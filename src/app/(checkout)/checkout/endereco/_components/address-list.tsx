@@ -11,11 +11,13 @@ import { EditAddressModal } from './edit-address-modal'
 type Props = {
   addresses: Address[]
   cartItemIds: string[]
+  coupon?: string
 }
 
 export function AddressList({
   addresses: initialAddresses,
   cartItemIds,
+  coupon,
 }: Props) {
   const router = useRouter()
   const defaultAddress = initialAddresses.find((a) => a.isDefault)
@@ -46,6 +48,7 @@ export function AddressList({
     params.set('addressId', selectedId)
     params.set('cep', address.cep)
     if (cartItemIds.length > 0) params.set('itens', cartItemIds.join(','))
+    if (coupon) params.set('coupon', coupon)
     router.push(`/checkout/frete?${params.toString()}`)
   }
 

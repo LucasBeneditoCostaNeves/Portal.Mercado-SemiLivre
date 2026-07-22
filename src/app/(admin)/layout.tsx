@@ -15,7 +15,7 @@ export default async function AdminLayout({
 
   const payload = decodeJwt(token)
 
-  if (payload?.role !== 'admin') {
+  if (payload?.profileId !== process.env.ADMIN_PROFILE_ID) {
     redirect('/')
   }
 

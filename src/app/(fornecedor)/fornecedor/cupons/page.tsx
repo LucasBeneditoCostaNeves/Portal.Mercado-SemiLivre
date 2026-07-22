@@ -1,8 +1,9 @@
 import Link from 'next/link'
-import { Ticket } from 'lucide-react'
+import { Plus, Ticket } from 'lucide-react'
 import { getSession } from '@/lib/session'
 import { decodeJwt } from '@/lib/jwt'
 import { listCoupons } from '@/services/coupon.service'
+import { CouponStatusBadge } from '@/components/coupon-status-badge'
 import type { Coupon } from '@/types/coupon'
 
 function formatDate(dateStr?: string) {
@@ -18,7 +19,7 @@ function formatScope(coupon: Coupon) {
 export default async function FornecedorCuponsPage() {
   const token = await getSession()
   const payload = decodeJwt(token!)
-  const sellerId = payload?.sellerId as string | undefined
+  const sellerId = payload?.sub as string | undefined
 
   let coupons: Coupon[] = []
   try {
@@ -28,96 +29,120 @@ export default async function FornecedorCuponsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--color-bg-secondary)]">
+    <div className="min-h-screen bg-[var(--color-bg-primary)]">
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
-        <div className="flex items-center justify-between mb-6">
-          <h1 className="text-xl font-bold text-[var(--color-text-primary)]">
-            Meus Cupons
-          </h1>
+        <div className="flex items-center justify-between gap-4 mb-6">
+          <div className="flex items-center gap-3">
+            <span className="flex items-center justify-center w-10 h-10 rounded-xl bg-[var(--color-brand)] shrink-0">
+              <Ticket
+                size={20}
+                className="text-[var(--color-brand-dark)]"
+                aria-hidden="true"
+              />
+            </span>
+            <div>
+              <h1 className="text-xl font-bold text-[var(--color-text-primary)] leading-tight">
+                Meus Cupons
+              </h1>
+              <p className="text-xs text-[var(--color-text-secondary)]">
+                {coupons.length}{' '}
+                {coupons.length === 1 ? 'cupom criado' : 'cupons criados'}
+              </p>
+            </div>
+          </div>
           <Link
             href="/fornecedor/cupons/novo"
-            className="px-4 py-2 text-sm font-semibold rounded-lg bg-[#2D3277] text-white hover:opacity-90 transition-opacity"
+            className="press-feedback inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold rounded-lg bg-[var(--color-brand-dark)] text-white hover:brightness-110 hover:shadow-lg transition-all shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-brand-dark)]"
           >
-            + Novo Cupom
+            <Plus size={16} aria-hidden="true" />
+            <span className="hidden sm:inline">Novo Cupom</span>
           </Link>
         </div>
 
         {coupons.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-24 gap-4 text-center bg-white rounded-xl border border-[var(--color-border)]">
-            <Ticket
-              size={48}
-              className="text-[var(--color-text-tertiary)]"
-              aria-hidden="true"
-            />
-            <p className="text-[var(--color-text-secondary)] text-sm">
-              Você ainda não criou nenhum cupom.
-            </p>
+          <div className="flex flex-col items-center justify-center py-24 gap-4 text-center bg-[var(--color-surface-card)] rounded-xl border border-[var(--color-border)]">
+            <span className="flex items-center justify-center w-16 h-16 rounded-full bg-[var(--color-brand)]/15">
+              <Ticket
+                size={28}
+                className="text-[var(--color-brand-dark)]"
+                aria-hidden="true"
+              />
+            </span>
+            <div className="flex flex-col gap-1">
+              <p className="text-[var(--color-text-primary)] text-sm font-medium">
+                Você ainda não criou nenhum cupom.
+              </p>
+              <p className="text-[var(--color-text-secondary)] text-xs">
+                Crie descontos para atrair mais compradores aos seus produtos.
+              </p>
+            </div>
+            <Link
+              href="/fornecedor/cupons/novo"
+              className="press-feedback inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold rounded-lg bg-[var(--color-brand)] text-[var(--color-brand-dark)] hover:bg-yellow-400 hover:shadow-lg transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-brand-dark)]"
+            >
+              <Plus size={16} aria-hidden="true" />
+              Criar meu primeiro cupom
+            </Link>
           </div>
         ) : (
-          <div className="bg-white rounded-xl border border-[var(--color-border)] overflow-hidden">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-[var(--color-border)] text-[var(--color-text-tertiary)] text-xs uppercase tracking-wide">
-                  <th className="text-left px-4 py-3 font-semibold">Código</th>
-                  <th className="text-left px-4 py-3 font-semibold">
-                    Desconto
-                  </th>
-                  <th className="text-left px-4 py-3 font-semibold">Escopo</th>
-                  <th className="text-left px-4 py-3 font-semibold">Usos</th>
-                  <th className="text-left px-4 py-3 font-semibold">
-                    Validade
-                  </th>
-                  <th className="text-left px-4 py-3 font-semibold">Status</th>
-                  <th className="px-4 py-3" />
-                </tr>
-              </thead>
-              <tbody>
-                {coupons.map((coupon) => (
-                  <tr
-                    key={coupon.id}
-                    className="border-b border-[var(--color-border)] last:border-0"
-                  >
-                    <td className="px-4 py-3 font-mono font-semibold text-[var(--color-text-primary)]">
-                      {coupon.code}
-                    </td>
-                    <td className="px-4 py-3 text-[var(--color-text-primary)]">
-                      {coupon.discountType === 'percentage'
-                        ? `${coupon.discountValue}%`
-                        : `R$ ${coupon.discountValue.toFixed(2)}`}
-                    </td>
-                    <td className="px-4 py-3 text-[var(--color-text-secondary)]">
-                      {formatScope(coupon)}
-                    </td>
-                    <td className="px-4 py-3 text-[var(--color-text-secondary)]">
-                      {coupon.usedCount}
-                      {coupon.usageLimit ? ` / ${coupon.usageLimit}` : ''}
-                    </td>
-                    <td className="px-4 py-3 text-[var(--color-text-secondary)]">
-                      {formatDate(coupon.expiresAt)}
-                    </td>
-                    <td className="px-4 py-3">
-                      <span
-                        className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
-                          coupon.isActive
-                            ? 'bg-emerald-100 text-emerald-700'
-                            : 'bg-gray-100 text-gray-500'
-                        }`}
-                      >
-                        {coupon.isActive ? 'Ativo' : 'Inativo'}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3">
-                      <Link
-                        href={`/fornecedor/cupons/${coupon.id}`}
-                        className="text-[#2D3277] hover:underline text-xs font-medium"
-                      >
-                        Editar
-                      </Link>
-                    </td>
+          <div className="bg-[var(--color-surface-card)] rounded-xl border border-[var(--color-border)] overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm min-w-[640px]">
+                <thead>
+                  <tr className="bg-[var(--color-bg-secondary)] border-b border-[var(--color-border)] text-[var(--color-text-tertiary)] text-xs uppercase tracking-wide">
+                    <th className="text-left px-4 py-3 font-semibold">Código</th>
+                    <th className="text-left px-4 py-3 font-semibold">
+                      Desconto
+                    </th>
+                    <th className="text-left px-4 py-3 font-semibold">Escopo</th>
+                    <th className="text-left px-4 py-3 font-semibold">Usos</th>
+                    <th className="text-left px-4 py-3 font-semibold">
+                      Validade
+                    </th>
+                    <th className="text-left px-4 py-3 font-semibold">Status</th>
+                    <th className="px-4 py-3" />
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {coupons.map((coupon) => (
+                    <tr
+                      key={coupon.id}
+                      className="border-b border-[var(--color-border)] last:border-0 hover:bg-[var(--color-bg-secondary)] transition-colors"
+                    >
+                      <td className="px-4 py-3 font-mono font-semibold text-[var(--color-text-primary)]">
+                        {coupon.code}
+                      </td>
+                      <td className="px-4 py-3 text-[var(--color-text-primary)]">
+                        {coupon.discountType === 'percentage'
+                          ? `${coupon.discountValue}%`
+                          : `R$ ${coupon.discountValue.toFixed(2)}`}
+                      </td>
+                      <td className="px-4 py-3 text-[var(--color-text-secondary)]">
+                        {formatScope(coupon)}
+                      </td>
+                      <td className="px-4 py-3 text-[var(--color-text-secondary)]">
+                        {coupon.usedCount}
+                        {coupon.usageLimit ? ` / ${coupon.usageLimit}` : ''}
+                      </td>
+                      <td className="px-4 py-3 text-[var(--color-text-secondary)]">
+                        {formatDate(coupon.expiresAt)}
+                      </td>
+                      <td className="px-4 py-3">
+                        <CouponStatusBadge active={coupon.isActive} />
+                      </td>
+                      <td className="px-4 py-3 text-right">
+                        <Link
+                          href={`/fornecedor/cupons/${coupon.id}`}
+                          className="text-[var(--color-brand-dark)] hover:underline text-xs font-semibold rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-brand-dark)]"
+                        >
+                          Editar
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         )}
       </main>

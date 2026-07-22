@@ -83,6 +83,7 @@ export default function FavoritesList({ items, token }: Props) {
                   fill
                   className="object-contain"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  unoptimized
                 />
               </div>
               <p className="text-sm text-[var(--color-text-primary)] leading-snug line-clamp-2">

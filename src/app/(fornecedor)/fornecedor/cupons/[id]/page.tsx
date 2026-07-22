@@ -31,7 +31,7 @@ export default async function EditarCupomPage({ params }: Props) {
   const deactivateAction = deactivateCouponAction.bind(null, id)
 
   return (
-    <div className="min-h-screen bg-[var(--color-bg-secondary)]">
+    <div className="min-h-screen bg-[var(--color-bg-primary)]">
       <main className="max-w-2xl mx-auto px-4 sm:px-6 py-8">
         <div className="flex items-center gap-3 mb-6">
           <Link
@@ -45,7 +45,7 @@ export default async function EditarCupomPage({ params }: Props) {
           </h1>
         </div>
 
-        <div className="bg-white rounded-xl border border-[var(--color-border)] p-6 flex flex-col gap-6">
+        <div className="bg-[var(--color-surface-card)] rounded-xl border border-[var(--color-border)] p-6 flex flex-col gap-6">
           <CouponForm
             initialData={coupon}
             action={boundAction}
@@ -56,7 +56,7 @@ export default async function EditarCupomPage({ params }: Props) {
             <form action={deactivateAction}>
               <button
                 type="submit"
-                className="w-full py-3 rounded-xl border border-red-300 text-red-500 font-semibold text-sm hover:bg-red-50 transition-colors"
+                className="w-full py-3 rounded-xl press-feedback border border-red-500/40 text-[var(--color-danger-text)] font-semibold text-sm hover:bg-red-500/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-red-500"
               >
                 Desativar Cupom
               </button>

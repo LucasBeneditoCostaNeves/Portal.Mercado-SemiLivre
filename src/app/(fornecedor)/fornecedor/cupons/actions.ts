@@ -57,7 +57,7 @@ export async function createCouponAction(formData: FormData) {
   if (!token) redirect('/login')
 
   const payload = decodeJwt(token)
-  const sellerId = payload?.sellerId as string
+  const sellerId = payload?.sub as string
 
   const data = parseFormData(formData, sellerId)
   await createCoupon(data, token)
@@ -69,7 +69,7 @@ export async function updateCouponAction(id: string, formData: FormData) {
   if (!token) redirect('/login')
 
   const payload = decodeJwt(token)
-  const sellerId = payload?.sellerId as string
+  const sellerId = payload?.sub as string
 
   const data = parseFormData(formData, sellerId)
   await updateCoupon(id, data, token)

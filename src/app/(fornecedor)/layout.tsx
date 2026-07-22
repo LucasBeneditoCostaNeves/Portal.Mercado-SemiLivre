@@ -15,7 +15,7 @@ export default async function FornecedorLayout({
 
   const payload = decodeJwt(token)
 
-  if (payload?.role !== 'seller') {
+  if (payload?.profileId !== process.env.SELLER_PROFILE_ID) {
     redirect('/')
   }
 

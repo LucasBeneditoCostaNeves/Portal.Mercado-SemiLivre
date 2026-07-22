@@ -30,7 +30,10 @@ export function CartSummary({ items }: Props) {
 
   function handleContinue() {
     if (selectedIds_arr.length === 0) return
-    router.push(`/checkout/endereco?itens=${selectedIds_arr.join(',')}`)
+    const params = new URLSearchParams()
+    params.set('itens', selectedIds_arr.join(','))
+    if (appliedCoupon) params.set('coupon', appliedCoupon.code)
+    router.push(`/checkout/endereco?${params.toString()}`)
   }
 
   const totalQty = selectedItems.reduce((acc, item) => acc + item.quantity, 0)

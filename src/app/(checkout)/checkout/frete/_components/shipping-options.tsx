@@ -9,13 +9,14 @@ type Props = {
   options: ShippingOption[]
   addressId: string
   cartItemIds: string[]
+  coupon?: string
 }
 
 function formatCurrency(value: number) {
   return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 }
 
-export function ShippingOptions({ options, addressId, cartItemIds }: Props) {
+export function ShippingOptions({ options, addressId, cartItemIds, coupon }: Props) {
   const router = useRouter()
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
 
@@ -30,6 +31,7 @@ export function ShippingOptions({ options, addressId, cartItemIds }: Props) {
     params.set('shippingDeliveryDays', String(option.deliveryDays))
     params.set('shippingPrice', String(option.price))
     if (cartItemIds.length > 0) params.set('itens', cartItemIds.join(','))
+    if (coupon) params.set('coupon', coupon)
 
     router.push(`/checkout/pagamento?${params.toString()}`)
   }
