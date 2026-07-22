@@ -105,6 +105,10 @@ const ICONS = {
 
 export type IconName = keyof typeof ICONS
 
+export function isIconName(name: string): name is IconName {
+  return name in ICONS
+}
+
 const SIZE_CLASS_TO_PX: Record<string, number> = {
   'text-[10px]': 10,
   'text-xs': 12,

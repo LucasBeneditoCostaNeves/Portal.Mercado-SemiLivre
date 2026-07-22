@@ -1,7 +1,14 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { Icon, type IconName } from '@/components/ui/icon'
+import { Icon, isIconName } from '@/components/ui/icon'
 import { Department } from '@/domain/catalog/types'
+
+const FALLBACK_ICON = 'tag'
+
+function resolveDepartmentIcon(icon: string) {
+  const normalized = icon.replace(/^ti-/, '')
+  return isIconName(normalized) ? normalized : FALLBACK_ICON
+}
 
 const departmentImages: Record<string, string> = {
   Beauty: '/maquiagem.png',
@@ -43,7 +50,7 @@ export default function DepartmentsGrid({
                 />
               ) : (
                 <Icon
-                  name={dept.icon as IconName}
+                  name={resolveDepartmentIcon(dept.icon)}
                   className="text-xl text-[var(--color-brand-dark)]"
                   aria-hidden="true"
                 />
