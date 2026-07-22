@@ -9,7 +9,7 @@ A página SHALL exibir um painel fixo lateral (em desktop) ou no rodapé (em mob
 
 #### Scenario: CTA "Finalizar Compra" está habilitado com itens selecionados
 - **WHEN** ao menos um item está selecionado
-- **THEN** o botão "Finalizar Compra" está habilitado e redireciona o usuário para `/checkout`
+- **THEN** o botão "Finalizar Compra" está habilitado e redireciona o usuário para `/checkout/endereco` (1º passo do fluxo já existente), passando os itens selecionados via query string `itens`
 
 #### Scenario: CTA "Finalizar Compra" está desabilitado sem seleção
 - **WHEN** nenhum item está selecionado

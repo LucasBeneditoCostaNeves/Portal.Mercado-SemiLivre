@@ -2,10 +2,13 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Suspense } from 'react'
 import { ThemeToggle } from '@/components/theme-toggle'
+import { Icon } from '@/components/ui/icon'
 import { decodeJwt } from '@/lib/jwt'
 import { getSession } from '@/lib/session'
 import { getCart } from '@/services/cart.service'
 import { fetchSearchHistory } from '@/services/history.service'
+import { getCurrentUser } from '@/services/user.service'
+import { AccountMenu } from './account-menu'
 import { SearchForm } from './search-form'
 
 function SearchFormFallback() {
@@ -48,7 +51,7 @@ async function CartBadge() {
         aria-label="Não foi possível carregar o carrinho"
         className="absolute -top-1.5 -right-2 w-3.5 h-3.5 rounded-full bg-[#B91C1C] text-white flex items-center justify-center leading-none"
       >
-        <i className="ti ti-exclamation-mark text-[9px]" aria-hidden="true" />
+        <Icon name="exclamation-mark" size={9} />
       </span>
     )
   }
@@ -63,7 +66,7 @@ async function UserButton() {
   if (!token) {
     return (
       <Link href="/login" className={navLinkClass}>
-        <i className="ti ti-user text-xl" aria-hidden="true" />
+        <Icon name="user" className="text-xl" />
         <span className="text-[11px] font-medium whitespace-nowrap">
           Entrar
         </span>
@@ -74,16 +77,14 @@ async function UserButton() {
   const payload = decodeJwt(token)
   const name = typeof payload?.name === 'string' ? payload.name : null
   const initial = name ? name.charAt(0).toUpperCase() : null
+  const currentUser = await getCurrentUser(token).catch(() => null)
 
   return (
-    <Link href="/perfil" className={navLinkClass}>
-      <span className="w-7 h-7 rounded-full bg-[var(--color-white)] text-[var(--color-brand-black)] flex items-center justify-center text-sm font-bold">
-        {initial ?? <i className="ti ti-user text-base" aria-hidden="true" />}
-      </span>
-      <span className="text-[11px] font-medium whitespace-nowrap">
-        Minha conta
-      </span>
-    </Link>
+    <AccountMenu
+      name={name}
+      initial={initial}
+      avatarUrl={currentUser?.avatarUrl ?? null}
+    />
   )
 }
 
@@ -111,7 +112,7 @@ export default async function Navbar() {
           aria-label="Ações do usuário"
         >
           <UserButton />
-          <Link href="/ajuda" className={navLinkClass} aria-label="Solicitações">
+          <Link href="/ajuda" className={navLinkClass}>
             <Image
               src="/icon-request.svg"
               alt=""
@@ -119,9 +120,12 @@ export default async function Navbar() {
               height={40}
               aria-hidden="true"
             />
+            <span className="text-[11px] font-medium whitespace-nowrap">
+              Ajuda
+            </span>
           </Link>
           <Link href="/favoritos" className={navLinkClass}>
-            <i className="ti ti-heart text-xl" aria-hidden="true" />
+            <Icon name="heart" className="text-xl" />
             <span className="text-[11px] font-medium whitespace-nowrap">
               Favoritos
             </span>

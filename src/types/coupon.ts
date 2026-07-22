@@ -51,8 +51,7 @@ export type AppliedCoupon = {
 }
 
 export type CouponActionResult =
-  | { success: true; coupon: CouponValidateResponse }
-  | { error: string }
+  { success: true; coupon: CouponValidateResponse } | { error: string }
 
 export type CouponFormState = {
   errors?: {

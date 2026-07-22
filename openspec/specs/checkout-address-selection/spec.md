@@ -60,6 +60,10 @@ A página SHALL permitir que o usuário adicione um novo endereço sem sair do f
 - **WHEN** o modal de novo endereço é exibido
 - **THEN** o formulário contém os campos: CEP (com máscara), logradouro, número, complemento (opcional), cidade e estado
 
+#### Scenario: Autopreenchimento de endereço a partir do CEP
+- **WHEN** o usuário informa um CEP válido de 8 dígitos no formulário de novo endereço
+- **THEN** os campos logradouro, cidade e estado são preenchidos automaticamente, permanecendo editáveis, enquanto número e complemento continuam manuais
+
 #### Scenario: Submissão bem-sucedida de novo endereço
 - **WHEN** o usuário preenche todos os campos obrigatórios e submete o formulário
 - **THEN** o endereço é salvo via API, o modal é fechado, a lista de endereços é atualizada e o novo endereço é pré-selecionado automaticamente
@@ -79,7 +83,7 @@ A página SHALL exibir um indicador visual do step atual dentro do fluxo de chec
 
 #### Scenario: Step 2 ativo no indicador
 - **WHEN** o usuário acessa `/checkout/endereco`
-- **THEN** o indicador de steps mostra "Endereço" como step atual e "Carrinho" como step anterior (concluído)
+- **THEN** o indicador de steps mostra "Endereço" como step atual, dentro de um fluxo de 4 steps (Carrinho, Endereço, Frete, Pagamento), com "Carrinho" como step anterior (concluído)
 
 ---
 
@@ -88,7 +92,7 @@ A página SHALL permitir ao usuário avançar para o próximo step ou retornar a
 
 #### Scenario: Avançar com endereço selecionado
 - **WHEN** o usuário possui um endereço selecionado e clica em "Continuar"
-- **THEN** o sistema navega para o próximo step do checkout (`/checkout/pagamento`) passando o ID do endereço selecionado via `searchParams`
+- **THEN** o sistema navega para o próximo step do checkout (`/checkout/frete`) passando o ID e o CEP do endereço selecionado via `searchParams`
 
 #### Scenario: Retornar ao carrinho
 - **WHEN** o usuário clica em "Voltar ao carrinho"

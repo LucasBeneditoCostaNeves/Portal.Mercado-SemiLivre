@@ -11,18 +11,28 @@ export async function addToCart(productVariationId: string, quantity: number) {
   if (!token) return { error: 'Não autenticado' }
 
   try {
-    const cartItem = await authenticatedFetch<{ id: string }>('/cart/items', token, {
-      method: 'POST',
-      body: JSON.stringify({ productVariationId, quantity }),
-    })
+    const cartItem = await authenticatedFetch<{ id: string }>(
+      '/cart/items',
+      token,
+      {
+        method: 'POST',
+        body: JSON.stringify({ productVariationId, quantity }),
+      }
+    )
     revalidatePath('/carrinho')
     return { success: true, cartItemId: cartItem.id }
   } catch (err) {
-    return { error: err instanceof Error ? err.message : 'Erro ao adicionar ao carrinho' }
+    return {
+      error:
+        err instanceof Error ? err.message : 'Erro ao adicionar ao carrinho',
+    }
   }
 }
 
-export async function updateCartItemQuantity(cartItemId: string, quantity: number) {
+export async function updateCartItemQuantity(
+  cartItemId: string,
+  quantity: number
+) {
   const token = await getSession()
   if (!token) return { error: 'Não autenticado' }
 
@@ -34,7 +44,10 @@ export async function updateCartItemQuantity(cartItemId: string, quantity: numbe
     revalidatePath('/carrinho')
     return { success: true }
   } catch (err) {
-    return { error: err instanceof Error ? err.message : 'Erro ao atualizar quantidade' }
+    return {
+      error:
+        err instanceof Error ? err.message : 'Erro ao atualizar quantidade',
+    }
   }
 }
 
@@ -49,13 +62,15 @@ export async function removeCartItem(cartItemId: string) {
     revalidatePath('/carrinho')
     return { success: true }
   } catch (err) {
-    return { error: err instanceof Error ? err.message : 'Erro ao remover item' }
+    return {
+      error: err instanceof Error ? err.message : 'Erro ao remover item',
+    }
   }
 }
 
 export async function applyCouponAction(
   code: string,
-  cartItemIds: string[],
+  cartItemIds: string[]
 ): Promise<CouponActionResult> {
   const token = await getSession()
   if (!token) return { error: 'Não autenticado' }

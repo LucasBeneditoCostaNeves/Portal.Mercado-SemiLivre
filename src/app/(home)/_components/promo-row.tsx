@@ -1,10 +1,11 @@
 import Link from 'next/link'
+import { Icon, type IconName } from '@/components/ui/icon'
 
 const promoCards = [
   {
     id: 'mercado-pago',
     variant: 'yellow' as const,
-    icons: ['ti-shield-check', 'ti-credit-card'],
+    icons: ['shield-check', 'credit-card'] as IconName[],
     title: 'Mercado Pago',
     description:
       'Pague com segurança, parcelado em até 12x sem juros e com proteção total nas suas compras.',
@@ -16,7 +17,7 @@ const promoCards = [
   {
     id: 'entrega-full',
     variant: 'blue' as const,
-    icons: ['ti-truck-delivery', 'ti-clock'],
+    icons: ['truck-delivery', 'clock'] as IconName[],
     title: 'Entrega Full',
     description:
       'Produtos com o selo Full chegam em até 24h diretamente dos nossos centros de distribuição.',
@@ -27,10 +28,10 @@ const promoCards = [
 
 const variantStyles = {
   yellow: {
-    card: 'bg-[var(--color-brand)]',
-    title: 'text-zinc-900',
-    description: 'text-zinc-700',
-    iconWrapper: 'bg-[var(--color-brand-dark)]/10',
+    card: 'bg-[var(--color-bg-secondary)] border border-[var(--color-border)]',
+    title: 'text-[var(--color-text-primary)]',
+    description: 'text-[var(--color-text-secondary)]',
+    iconWrapper: 'bg-[var(--color-brand)]',
     icon: 'text-[var(--color-brand-dark)]',
     btn: 'bg-[var(--color-brand-dark)] text-[var(--color-brand)]',
   },
@@ -60,8 +61,9 @@ export default function PromoRow() {
                   key={icon}
                   className={`w-8 h-8 rounded-lg flex items-center justify-center ${styles.iconWrapper}`}
                 >
-                  <i
-                    className={`ti ${icon} text-base ${styles.icon}`}
+                  <Icon
+                    name={icon}
+                    className={`text-base ${styles.icon}`}
                     aria-hidden="true"
                   />
                 </div>
@@ -79,7 +81,11 @@ export default function PromoRow() {
                 className={`${styles.btn} text-xs font-medium px-4 py-2 rounded-lg w-fit flex items-center gap-1.5 hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-brand-dark)]`}
               >
                 {card.cta}
-                <i className="ti ti-arrow-right text-xs" aria-hidden="true" />
+                <Icon
+                  name="arrow-right"
+                  className="text-xs"
+                  aria-hidden="true"
+                />
               </Link>
             )}
           </div>

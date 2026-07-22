@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { ChevronRight, Lock, RefreshCw, Package } from 'lucide-react'
 import type { CartItem } from '@/types/cart'
 import type { AppliedCoupon } from '@/types/coupon'
 import { CouponField } from '@/components/coupon-field'
@@ -94,7 +95,9 @@ export function CartSummary({ items }: Props) {
         />
 
         <div className="border-t border-[var(--color-border)] pt-4 flex justify-between items-center">
-          <span className="text-base font-bold text-[var(--color-text-primary)]">Total</span>
+          <span className="text-base font-bold text-[var(--color-text-primary)]">
+            Total
+          </span>
           <span className="text-base font-bold text-[var(--color-text-primary)]">
             R$ {formatPrice(total)}
           </span>
@@ -129,7 +132,7 @@ export function CartSummary({ items }: Props) {
           className="w-full py-3.5 rounded-xl bg-[#FFE600] text-[#333] font-bold text-sm hover:bg-[#f0d800] transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
         >
           Continuar
-          <i className="ti ti-chevron-right text-base" aria-hidden="true" />
+          <ChevronRight size={16} aria-hidden="true" />
         </button>
 
         <p className="text-[11px] text-center text-[var(--color-text-tertiary)]">
@@ -143,15 +146,27 @@ export function CartSummary({ items }: Props) {
         </p>
         <div className="flex flex-col gap-2.5">
           <div className="flex items-center gap-2 text-xs text-[var(--color-text-secondary)]">
-            <i className="ti ti-lock text-sm text-[var(--color-text-tertiary)]" aria-hidden="true" />
+            <Lock
+              size={14}
+              className="text-[var(--color-text-tertiary)]"
+              aria-hidden="true"
+            />
             Pagamento 100% seguro
           </div>
           <div className="flex items-center gap-2 text-xs text-[var(--color-text-secondary)]">
-            <i className="ti ti-refresh text-sm text-[var(--color-text-tertiary)]" aria-hidden="true" />
+            <RefreshCw
+              size={14}
+              className="text-[var(--color-text-tertiary)]"
+              aria-hidden="true"
+            />
             Devolução grátis em 30 dias
           </div>
           <div className="flex items-center gap-2 text-xs text-[var(--color-text-secondary)]">
-            <i className="ti ti-package text-sm text-[var(--color-text-tertiary)]" aria-hidden="true" />
+            <Package
+              size={14}
+              className="text-[var(--color-text-tertiary)]"
+              aria-hidden="true"
+            />
             Entrega rastreada garantida
           </div>
         </div>

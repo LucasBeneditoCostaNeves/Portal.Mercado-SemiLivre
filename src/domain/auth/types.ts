@@ -39,3 +39,14 @@ export type LoginFormState = {
   message?: string
   success?: boolean
 }
+
+export type ProfileFormState = {
+  errors?: {
+    cpf?: string[]
+    birthDate?: string[]
+    phone?: string[]
+    gender?: string[]
+  }
+  message?: string
+  success?: boolean
+}

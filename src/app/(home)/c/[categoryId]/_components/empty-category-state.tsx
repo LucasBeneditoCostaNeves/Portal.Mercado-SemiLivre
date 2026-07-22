@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
+import { SearchX } from 'lucide-react'
 
 type Props = {
   label: string
@@ -18,8 +19,9 @@ export default function EmptyCategoryState({ label, hasFilters }: Props) {
 
   return (
     <div className="flex flex-col items-center gap-4 py-20 text-center">
-      <i
-        className="ti ti-search-off text-5xl text-[var(--color-text-secondary)]"
+      <SearchX
+        size={48}
+        className="text-[var(--color-text-secondary)]"
         aria-hidden="true"
       />
       <h2 className="text-lg font-semibold text-[var(--color-text-primary)]">

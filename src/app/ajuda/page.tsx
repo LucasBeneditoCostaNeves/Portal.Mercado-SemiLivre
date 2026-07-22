@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ChevronDown } from 'lucide-react'
 import Navbar from '@/app/(home)/_components/navbar'
 
 export const metadata: Metadata = {
@@ -60,8 +61,9 @@ export default function AjudaPage() {
             >
               <summary className="flex items-center justify-between gap-3 cursor-pointer list-none text-sm font-medium text-[var(--color-text-primary)] marker:content-none">
                 {faq.question}
-                <i
-                  className="ti ti-chevron-down text-base text-[var(--color-text-tertiary)] transition-transform group-open:rotate-180 shrink-0"
+                <ChevronDown
+                  size={16}
+                  className="text-[var(--color-text-tertiary)] transition-transform group-open:rotate-180 shrink-0"
                   aria-hidden="true"
                 />
               </summary>

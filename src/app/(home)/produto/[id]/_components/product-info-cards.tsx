@@ -1,9 +1,11 @@
+import { Icon, type IconName } from '@/components/ui/icon'
+
 type Props = {
   warrantyInformation: string
 }
 
 type InfoCard = {
-  icon: string
+  icon: IconName
   title: string
   description: string
 }
@@ -11,17 +13,17 @@ type InfoCard = {
 export default function ProductInfoCards({ warrantyInformation }: Props) {
   const cards: InfoCard[] = [
     {
-      icon: 'ti-shield-check',
+      icon: 'shield-check',
       title: 'Garantia',
       description: warrantyInformation,
     },
     {
-      icon: 'ti-refresh',
+      icon: 'refresh',
       title: 'Devolução grátis',
       description: 'Você tem 30 dias desde que recebeu',
     },
     {
-      icon: 'ti-lock',
+      icon: 'lock',
       title: 'Compra segura',
       description: 'Seus dados estão protegidos',
     },
@@ -35,8 +37,10 @@ export default function ProductInfoCards({ warrantyInformation }: Props) {
           className="border border-[var(--color-border)] rounded-lg p-3 flex flex-col gap-2"
         >
           <div className="inline-flex items-center justify-center w-7 h-7 bg-[var(--color-bg-secondary)] rounded-md">
-            <i
-              className={`ti ${card.icon} text-base text-[var(--color-text-secondary)]`}
+            <Icon
+              name={card.icon}
+              size={16}
+              className="text-[var(--color-text-secondary)]"
               aria-hidden="true"
             />
           </div>

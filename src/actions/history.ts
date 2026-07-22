@@ -4,7 +4,10 @@ import { apiClient } from '@/lib/http-client'
 import { getSession } from '@/lib/session'
 import type { SourcePage } from '@/types/history'
 
-export async function recordProductClick(productId: string, sourcePage: SourcePage): Promise<void> {
+export async function recordProductClick(
+  productId: string,
+  sourcePage: SourcePage
+): Promise<void> {
   const token = await getSession()
   if (!token) return
 

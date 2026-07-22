@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { HeartOff, Trash2 } from 'lucide-react'
 import type { FavoriteItem } from '@/types/favorites'
 import { removeFavorite } from '@/services/favorites.service'
 
@@ -14,7 +15,10 @@ type Props = {
 
 function formatPrice(price: number) {
   const [intPart, decimalPart] = price.toFixed(2).split('.')
-  return { intPart: Number(intPart).toLocaleString('pt-BR'), cents: decimalPart }
+  return {
+    intPart: Number(intPart).toLocaleString('pt-BR'),
+    cents: decimalPart,
+  }
 }
 
 export default function FavoritesList({ items, token }: Props) {
@@ -24,7 +28,9 @@ export default function FavoritesList({ items, token }: Props) {
 
   async function handleRemove(favoriteId: string) {
     setRemovingId(favoriteId)
-    setLocalItems((prev) => prev.filter((item) => item.favoriteId !== favoriteId))
+    setLocalItems((prev) =>
+      prev.filter((item) => item.favoriteId !== favoriteId)
+    )
     try {
       await removeFavorite(token, favoriteId)
       router.refresh()
@@ -38,11 +44,18 @@ export default function FavoritesList({ items, token }: Props) {
   if (localItems.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-24 gap-4 text-center bg-white rounded-xl border border-[var(--color-border)]">
-        <i className="ti ti-heart-off text-5xl text-[var(--color-text-tertiary)]" aria-hidden="true" />
+        <HeartOff
+          size={48}
+          className="text-[var(--color-text-tertiary)]"
+          aria-hidden="true"
+        />
         <p className="text-[var(--color-text-secondary)] text-sm">
           Você ainda não tem produtos favoritos.
         </p>
-        <Link href="/" className="text-sm font-medium text-[#2D3277] hover:underline">
+        <Link
+          href="/"
+          className="text-sm font-medium text-[#2D3277] hover:underline"
+        >
           Explorar produtos
         </Link>
       </div>
@@ -78,7 +91,9 @@ export default function FavoritesList({ items, token }: Props) {
               {priceFormatted && (
                 <p className="text-lg font-medium text-[var(--color-text-primary)] leading-none">
                   R$ {priceFormatted.intPart}
-                  <sup className="text-xs font-normal">,{priceFormatted.cents}</sup>
+                  <sup className="text-xs font-normal">
+                    ,{priceFormatted.cents}
+                  </sup>
                 </p>
               )}
             </Link>
@@ -89,7 +104,7 @@ export default function FavoritesList({ items, token }: Props) {
               disabled={removingId === item.favoriteId}
               className="mt-auto flex items-center justify-center gap-1.5 text-xs text-[var(--color-text-secondary)] hover:text-red-500 transition-colors disabled:opacity-50 py-1.5"
             >
-              <i className="ti ti-trash text-sm" aria-hidden="true" />
+              <Trash2 size={14} aria-hidden="true" />
               Remover dos favoritos
             </button>
           </article>

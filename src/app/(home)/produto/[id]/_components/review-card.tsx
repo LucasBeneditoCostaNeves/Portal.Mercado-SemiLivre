@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { Star, StarHalf } from 'lucide-react'
 import type { ReviewItem } from '@/domain/catalog/types'
 
 function StarRating({ rating }: { rating: number }) {
@@ -13,22 +14,27 @@ function StarRating({ rating }: { rating: number }) {
         aria-label={`${rating} de 5 estrelas`}
       >
         {Array.from({ length: full }).map((_, i) => (
-          <i
+          <Star
             key={`f${i}`}
-            className="ti ti-star-filled text-[#EF9F27] text-sm"
+            size={14}
+            fill="#EF9F27"
+            className="text-[#EF9F27]"
             aria-hidden="true"
           />
         ))}
         {half && (
-          <i
-            className="ti ti-star-half text-[#EF9F27] text-sm"
+          <StarHalf
+            size={14}
+            fill="#EF9F27"
+            className="text-[#EF9F27]"
             aria-hidden="true"
           />
         )}
         {Array.from({ length: empty }).map((_, i) => (
-          <i
+          <Star
             key={`e${i}`}
-            className="ti ti-star text-[#EF9F27] text-sm"
+            size={14}
+            className="text-[#EF9F27]"
             aria-hidden="true"
           />
         ))}

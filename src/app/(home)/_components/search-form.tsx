@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
+import { Search, Clock } from 'lucide-react'
 import type { UserSearchHistoryItem } from '@/types/history'
 
 type Props = {
@@ -26,7 +27,10 @@ export function SearchForm({ searchHistory = [] }: Props) {
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(e.target as Node)
+      ) {
         setOpen(false)
       }
     }
@@ -89,10 +93,7 @@ export function SearchForm({ searchHistory = [] }: Props) {
           className="h-10 px-4 bg-[var(--color-brand)] border-l border-yellow-300 text-[var(--color-brand-dark)] hover:bg-yellow-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-brand-dark)]"
           aria-label="Buscar"
         >
-          <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M7.79001 13.4556C10.919 13.4556 13.4555 10.919 13.4555 7.79007C13.4555 4.6611 10.919 2.12457 7.79001 2.12457C4.66104 2.12457 2.12451 4.6611 2.12451 7.79007C2.12451 10.919 4.66104 13.4556 7.79001 13.4556Z" stroke="currentColor" strokeWidth="1.55801" strokeLinecap="round" strokeLinejoin="round"/>
-            <path d="M14.8719 14.8719L11.8267 11.8267" stroke="currentColor" strokeWidth="1.55801" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
+          <Search size={17} aria-hidden="true" />
         </button>
       </form>
 
@@ -122,7 +123,11 @@ export function SearchForm({ searchHistory = [] }: Props) {
                   }}
                   className="flex items-center gap-2 w-full px-3 py-2 text-sm text-zinc-700 hover:bg-zinc-50 text-left focus-visible:outline-none focus-visible:bg-zinc-50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-brand-dark)]"
                 >
-                  <i className="ti ti-clock text-zinc-400 text-xs shrink-0" aria-hidden="true" />
+                  <Clock
+                    size={12}
+                    className="text-zinc-400 shrink-0"
+                    aria-hidden="true"
+                  />
                   {item.term}
                 </button>
               </li>

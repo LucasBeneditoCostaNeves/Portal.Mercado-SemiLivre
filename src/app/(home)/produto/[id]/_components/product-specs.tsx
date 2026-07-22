@@ -7,7 +7,8 @@ function formatPrice(price: number) {
 }
 
 export default function ProductSpecs() {
-  const { variations, selectedVariationId, selectVariation } = useSelectedVariation()
+  const { variations, selectedVariationId, selectVariation } =
+    useSelectedVariation()
 
   return (
     <section>
@@ -54,7 +55,9 @@ export default function ProductSpecs() {
                 {formatPrice(variation.price)}
               </span>
               <span className="text-xs text-[var(--color-text-secondary)] w-20 text-right">
-                {isAvailable ? `${variation.quantity} em estoque` : 'Indisponível'}
+                {isAvailable
+                  ? `${variation.quantity} em estoque`
+                  : 'Indisponível'}
               </span>
             </button>
           )

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Zap, ArrowRight } from 'lucide-react'
 
 const stats = [
   { value: '+120k', label: 'produtos em oferta' },
@@ -10,8 +11,13 @@ export default function HeroBanner() {
   return (
     <section className="bg-[var(--color-brand-dark)] rounded-xl p-6 lg:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
       <div className="flex flex-col gap-3">
-        <div className="flex items-center gap-1.5 bg-[#FFE600] rounded-full px-3 py-1 w-fit">
-          <i className="ti ti-bolt text-xs text-zinc-900" aria-hidden="true" />
+        <div className="flex items-center gap-1.5 bg-[var(--color-brand)] rounded-full px-3 py-1 w-fit">
+          <Zap
+            size={12}
+            className="text-zinc-900"
+            fill="currentColor"
+            aria-hidden="true"
+          />
           <span className="text-xs font-medium text-zinc-900">
             Semana do consumidor
           </span>
@@ -28,10 +34,10 @@ export default function HeroBanner() {
         </p>
         <Link
           href="/c/bestsellers"
-          className="bg-[#FFE600] text-zinc-900 text-sm font-medium px-5 py-2.5 rounded-lg w-fit flex items-center gap-1.5 hover:bg-yellow-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-brand-dark)]"
+          className="bg-[var(--color-brand)] text-zinc-900 text-sm font-medium px-5 py-2.5 rounded-lg w-fit flex items-center gap-1.5 hover:bg-yellow-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-brand-dark)]"
         >
           Ver todas as ofertas
-          <i className="ti ti-arrow-right text-sm" aria-hidden="true" />
+          <ArrowRight size={14} aria-hidden="true" />
         </Link>
       </div>
 
@@ -41,7 +47,7 @@ export default function HeroBanner() {
             key={stat.label}
             className="flex-1 lg:flex-none bg-white/10 rounded-lg px-4 py-3 text-center"
           >
-            <p className="text-lg lg:text-xl font-medium text-[#FFE600]">
+            <p className="text-lg lg:text-xl font-medium text-[var(--color-brand)]">
               {stat.value}
             </p>
             <span className="text-[11px] text-white/70">{stat.label}</span>

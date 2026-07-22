@@ -1,3 +1,4 @@
+import { CheckCircle2 } from 'lucide-react'
 import type { CartItem } from '@/types/cart'
 import { CartItemCard } from './cart-item-card'
 
@@ -20,10 +21,12 @@ export function SellerGroup({ sellerName, items }: Props) {
             {sellerName}
           </span>
           <span className="text-[#2D9CDB]">
-            <i className="ti ti-circle-check-filled text-base" aria-hidden="true" />
+            <CheckCircle2 size={16} fill="currentColor" aria-hidden="true" />
           </span>
         </div>
-        <span className="text-xs text-[var(--color-text-tertiary)]">Vendedor verificado</span>
+        <span className="text-xs text-[var(--color-text-tertiary)]">
+          Vendedor verificado
+        </span>
       </div>
 
       <div className="divide-y divide-[var(--color-border)]">

@@ -81,11 +81,11 @@ export default async function BuscarPage({ searchParams }: Props) {
 
   const hasActiveFilters = Boolean(
     filters.freeShipping ||
-      filters.minPrice !== undefined ||
-      filters.maxPrice !== undefined ||
-      filters.minRating !== undefined ||
-      filters.brand?.length ||
-      filters.category?.length
+    filters.minPrice !== undefined ||
+    filters.maxPrice !== undefined ||
+    filters.minRating !== undefined ||
+    filters.brand?.length ||
+    filters.category?.length
   )
 
   if (result.total === 0) {

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Star, StarHalf } from 'lucide-react'
 import type { ReviewAggregate } from '@/domain/catalog/types'
 
 type SearchParams = Record<string, string | string[] | undefined>
@@ -14,22 +15,27 @@ function StarRating({ rating }: { rating: number }) {
       aria-label={`${rating} de 5 estrelas`}
     >
       {Array.from({ length: full }).map((_, i) => (
-        <i
+        <Star
           key={`f${i}`}
-          className="ti ti-star-filled text-[#EF9F27] text-xl"
+          size={20}
+          fill="#EF9F27"
+          className="text-[#EF9F27]"
           aria-hidden="true"
         />
       ))}
       {half && (
-        <i
-          className="ti ti-star-half text-[#EF9F27] text-xl"
+        <StarHalf
+          size={20}
+          fill="#EF9F27"
+          className="text-[#EF9F27]"
           aria-hidden="true"
         />
       )}
       {Array.from({ length: empty }).map((_, i) => (
-        <i
+        <Star
           key={`e${i}`}
-          className="ti ti-star text-[#EF9F27] text-xl"
+          size={20}
+          className="text-[#EF9F27]"
           aria-hidden="true"
         />
       ))}
@@ -93,8 +99,10 @@ export default function ReviewAggregateBlock({
               <span className="text-xs text-[var(--color-text-secondary)] w-3 shrink-0 text-right">
                 {star}
               </span>
-              <i
-                className="ti ti-star-filled text-[#EF9F27] text-xs shrink-0"
+              <Star
+                size={12}
+                fill="#EF9F27"
+                className="text-[#EF9F27] shrink-0"
                 aria-hidden="true"
               />
               <div className="flex-1 bg-[var(--color-bg-secondary)] rounded-full h-2 overflow-hidden">

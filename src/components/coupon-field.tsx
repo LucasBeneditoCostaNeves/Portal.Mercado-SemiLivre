@@ -1,8 +1,12 @@
 'use client'
 
 import { useTransition, useState } from 'react'
+import { Loader2, Tag } from 'lucide-react'
 import type { AppliedCoupon } from '@/types/coupon'
-import { applyCouponAction, removeCouponAction } from '@/app/(home)/carrinho/actions'
+import {
+  applyCouponAction,
+  removeCouponAction,
+} from '@/app/(home)/carrinho/actions'
 
 type Props = {
   cartItemIds: string[]
@@ -11,7 +15,12 @@ type Props = {
   onRemove: () => void
 }
 
-export function CouponField({ cartItemIds, appliedCoupon, onApply, onRemove }: Props) {
+export function CouponField({
+  cartItemIds,
+  appliedCoupon,
+  onApply,
+  onRemove,
+}: Props) {
   const [code, setCode] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [isPending, startTransition] = useTransition()
@@ -20,11 +29,17 @@ export function CouponField({ cartItemIds, appliedCoupon, onApply, onRemove }: P
     if (!code.trim()) return
     setError(null)
     startTransition(async () => {
-      const result = await applyCouponAction(code.trim().toUpperCase(), cartItemIds)
+      const result = await applyCouponAction(
+        code.trim().toUpperCase(),
+        cartItemIds
+      )
       if ('error' in result) {
         setError(result.error)
       } else {
-        onApply({ code: result.coupon.code, discountAmount: result.coupon.discountAmount })
+        onApply({
+          code: result.coupon.code,
+          discountAmount: result.coupon.discountAmount,
+        })
         setCode('')
       }
     })
@@ -41,7 +56,7 @@ export function CouponField({ cartItemIds, appliedCoupon, onApply, onRemove }: P
     return (
       <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-sm">
         <div className="flex items-center gap-1.5 text-emerald-700 font-medium">
-          <i className="ti ti-tag text-sm" aria-hidden="true" />
+          <Tag size={14} aria-hidden="true" />
           {appliedCoupon.code}
         </div>
         <button
@@ -78,7 +93,7 @@ export function CouponField({ cartItemIds, appliedCoupon, onApply, onRemove }: P
           className="px-4 py-2 text-sm font-semibold rounded-lg border border-[#2D3277] text-[#2D3277] hover:bg-[#2D3277] hover:text-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
         >
           {isPending ? (
-            <i className="ti ti-loader-2 animate-spin text-base" aria-hidden="true" />
+            <Loader2 size={16} className="animate-spin" aria-hidden="true" />
           ) : (
             'Aplicar'
           )}

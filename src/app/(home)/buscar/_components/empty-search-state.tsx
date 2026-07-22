@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { SearchX } from 'lucide-react'
 
 type Props = {
   query: string
@@ -8,8 +9,9 @@ type Props = {
 export default function EmptySearchState({ query, hasActiveFilters }: Props) {
   return (
     <div className="flex flex-col items-center justify-center gap-4 py-20 text-center">
-      <i
-        className="ti ti-search-off text-5xl text-[var(--color-text-secondary)]"
+      <SearchX
+        size={48}
+        className="text-[var(--color-text-secondary)]"
         aria-hidden="true"
       />
       <div className="flex flex-col gap-1">

@@ -4,7 +4,7 @@ import { apiClient } from '@/lib/http-client'
 import { getSession } from '@/lib/session'
 
 export async function addFavoriteAction(
-  productId: string,
+  productId: string
 ): Promise<{ id: string; productId: string }> {
   const token = await getSession()
   if (!token) throw new Error('Unauthenticated')

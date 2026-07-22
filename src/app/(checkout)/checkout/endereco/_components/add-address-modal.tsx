@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { maskCep } from '@/lib/masks'
+import { useCepLookup } from '@/hooks/use-cep-lookup'
 import { createAddressAction } from '../actions'
 import type { Address, CreateAddressPayload } from '@/types/address'
 
@@ -13,7 +14,13 @@ type Props = {
 
 type FormErrors = Partial<Record<keyof CreateAddressPayload, string>>
 
-const REQUIRED_FIELDS: (keyof CreateAddressPayload)[] = ['cep', 'street', 'number', 'city', 'state']
+const REQUIRED_FIELDS: (keyof CreateAddressPayload)[] = [
+  'cep',
+  'street',
+  'number',
+  'city',
+  'state',
+]
 
 const FIELD_LABELS: Record<keyof CreateAddressPayload, string> = {
   cep: 'CEP',
@@ -49,10 +56,21 @@ export function AddAddressModal({ open, onClose, onSuccess }: Props) {
     }
   }, [open])
 
+  const { lookup: lookupCep, loading: cepLoading, error: cepError } =
+    useCepLookup((data) => {
+      setForm((prev) => ({
+        ...prev,
+        street: data.street,
+        city: data.city,
+        state: data.state,
+      }))
+    })
+
   function handleChange(field: keyof CreateAddressPayload, value: string) {
     const masked = field === 'cep' ? maskCep(value) : value
     setForm((prev) => ({ ...prev, [field]: masked }))
     if (errors[field]) setErrors((prev) => ({ ...prev, [field]: undefined }))
+    if (field === 'cep') lookupCep(masked)
   }
 
   function validate(): boolean {
@@ -87,7 +105,14 @@ export function AddAddressModal({ open, onClose, onSuccess }: Props) {
       return
     }
 
-    setForm({ cep: '', street: '', number: '', complement: '', city: '', state: '' })
+    setForm({
+      cep: '',
+      street: '',
+      number: '',
+      complement: '',
+      city: '',
+      state: '',
+    })
     setErrors({})
     onSuccess(result.address)
   }
@@ -103,7 +128,9 @@ export function AddAddressModal({ open, onClose, onSuccess }: Props) {
       className="m-auto w-full max-w-lg rounded-2xl p-0 shadow-xl backdrop:bg-black/50 open:flex open:flex-col"
     >
       <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--color-border)]">
-        <h2 className="text-base font-bold text-[var(--color-text-primary)]">Novo endereço</h2>
+        <h2 className="text-base font-bold text-[var(--color-text-primary)]">
+          Novo endereço
+        </h2>
         <button
           type="button"
           onClick={onClose}
@@ -111,7 +138,9 @@ export function AddAddressModal({ open, onClose, onSuccess }: Props) {
           className="text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] transition-colors"
           aria-label="Fechar"
         >
-          <span className="text-xl leading-none" aria-hidden="true">×</span>
+          <span className="text-xl leading-none" aria-hidden="true">
+            ×
+          </span>
         </button>
       </div>
 
@@ -121,19 +150,26 @@ export function AddAddressModal({ open, onClose, onSuccess }: Props) {
         className="flex flex-col gap-4 px-6 py-5 overflow-y-auto"
       >
         {serverError && (
-          <p className="text-sm text-red-600 bg-red-50 rounded-lg px-3 py-2">{serverError}</p>
+          <p className="text-sm text-red-600 bg-red-50 rounded-lg px-3 py-2">
+            {serverError}
+          </p>
         )}
 
         <div className="grid grid-cols-2 gap-3">
-          <Field label="CEP" error={errors.cep} required>
+          <Field label="CEP" error={errors.cep ?? cepError ?? undefined} required>
             <input
               type="text"
               value={form.cep}
               onChange={(e) => handleChange('cep', e.target.value)}
               placeholder="00000-000"
               maxLength={9}
-              className={inputCn(!!errors.cep)}
+              className={inputCn(!!errors.cep || !!cepError)}
             />
+            {cepLoading && (
+              <p className="text-xs text-[var(--color-text-tertiary)]">
+                Buscando CEP...
+              </p>
+            )}
           </Field>
           <Field label="Número" error={errors.number} required>
             <input
@@ -180,7 +216,9 @@ export function AddAddressModal({ open, onClose, onSuccess }: Props) {
             <input
               type="text"
               value={form.state}
-              onChange={(e) => handleChange('state', e.target.value.toUpperCase())}
+              onChange={(e) =>
+                handleChange('state', e.target.value.toUpperCase())
+              }
               placeholder="SP"
               maxLength={2}
               className={inputCn(!!errors.state) + ' w-16 text-center'}

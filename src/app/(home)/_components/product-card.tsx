@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
+import { Truck, Star } from 'lucide-react'
 import { Product } from '@/domain/catalog/types'
 import { recordProductClick } from '@/actions/history'
 import type { SourcePage } from '@/types/history'
@@ -15,7 +16,7 @@ function formatPrice(price: number) {
 
 const badgeStyles: Record<NonNullable<Product['badge']>, string> = {
   OFERTA: 'bg-[var(--color-brand)] text-zinc-900',
-  NOVO: 'bg-emerald-950 text-emerald-300',
+  NOVO: 'bg-emerald-950 text-emerald-400',
 }
 
 type Props = {
@@ -80,17 +81,19 @@ export default function ProductCard({
           <sup className="text-xs font-normal">,{cents}</sup>
         </p>
 
-        <p className="text-xs text-[var(--color-success-text)]">{product.installments}</p>
+        <p className="text-xs text-[var(--color-success-text)]">
+          {product.installments}
+        </p>
 
         {product.freeShipping && (
           <p className="text-xs text-[var(--color-success-text)] flex items-center gap-1">
-            <i className="ti ti-truck text-xs" aria-hidden="true" />
+            <Truck size={12} aria-hidden="true" />
             Frete grátis
           </p>
         )}
 
         <p className="text-xs text-[var(--color-text-secondary)] flex items-center gap-1 mt-auto">
-          <i className="ti ti-star text-xs" aria-hidden="true" />
+          <Star size={12} fill="currentColor" aria-hidden="true" />
           {product.rating} ({product.reviewCount.toLocaleString('pt-BR')})
         </p>
       </article>

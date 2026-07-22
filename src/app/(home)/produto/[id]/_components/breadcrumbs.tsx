@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { ChevronRight } from 'lucide-react'
 
 type Props = {
   category: string
@@ -24,15 +25,17 @@ export default function Breadcrumbs({ category, productTitle }: Props) {
       >
         Início
       </Link>
-      <i
-        className="ti ti-chevron-right text-xs text-[var(--color-text-tertiary)]"
+      <ChevronRight
+        size={12}
+        className="text-[var(--color-text-tertiary)]"
         aria-hidden="true"
       />
       <span className="text-xs text-[var(--color-text-secondary)]">
         {category}
       </span>
-      <i
-        className="ti ti-chevron-right text-xs text-[var(--color-text-tertiary)]"
+      <ChevronRight
+        size={12}
+        className="text-[var(--color-text-tertiary)]"
         aria-hidden="true"
       />
       <span className="text-xs text-[var(--color-text-primary)]">

@@ -8,7 +8,10 @@ async function getAuthHeaders(): Promise<HeadersInit | null> {
   return { Authorization: `Bearer ${token}` }
 }
 
-export async function recordSearch(term: string, token?: string | null): Promise<void> {
+export async function recordSearch(
+  term: string,
+  token?: string | null
+): Promise<void> {
   const resolvedToken = token ?? (await getSession())
   if (!resolvedToken) return
 
@@ -28,7 +31,9 @@ export async function fetchSearchHistory(): Promise<UserSearchHistoryItem[]> {
   if (!headers) return []
 
   try {
-    return await apiClient<UserSearchHistoryItem[]>('/history/searches', { headers })
+    return await apiClient<UserSearchHistoryItem[]>('/history/searches', {
+      headers,
+    })
   } catch {
     return []
   }

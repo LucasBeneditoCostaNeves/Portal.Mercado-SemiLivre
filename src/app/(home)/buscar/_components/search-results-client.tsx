@@ -89,12 +89,12 @@ export default function SearchResultsClient({
       >
         {items.map((product) => (
           <ProductCard
-                key={product.id}
-                product={product}
-                sourcePage="search"
-                initialIsFavorite={product.id in favoritesMap}
-                initialFavoriteId={favoritesMap[product.id] ?? null}
-              />
+            key={product.id}
+            product={product}
+            sourcePage="search"
+            initialIsFavorite={product.id in favoritesMap}
+            initialFavoriteId={favoritesMap[product.id] ?? null}
+          />
         ))}
       </div>
 

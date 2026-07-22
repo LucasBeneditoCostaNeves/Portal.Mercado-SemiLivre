@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { MapPinOff, Plus } from 'lucide-react'
 import type { Address } from '@/types/address'
 import { AddressCard } from './address-card'
 import { AddAddressModal } from './add-address-modal'
@@ -12,11 +13,16 @@ type Props = {
   cartItemIds: string[]
 }
 
-export function AddressList({ addresses: initialAddresses, cartItemIds }: Props) {
+export function AddressList({
+  addresses: initialAddresses,
+  cartItemIds,
+}: Props) {
   const router = useRouter()
   const defaultAddress = initialAddresses.find((a) => a.isDefault)
   const [addresses, setAddresses] = useState<Address[]>(initialAddresses)
-  const [selectedId, setSelectedId] = useState<string | null>(defaultAddress?.id ?? null)
+  const [selectedId, setSelectedId] = useState<string | null>(
+    defaultAddress?.id ?? null
+  )
   const [modalOpen, setModalOpen] = useState(false)
   const [editingAddress, setEditingAddress] = useState<Address | null>(null)
 
@@ -33,10 +39,14 @@ export function AddressList({ addresses: initialAddresses, cartItemIds }: Props)
 
   function handleContinue() {
     if (!selectedId) return
+    const address = addresses.find((a) => a.id === selectedId)
+    if (!address) return
+
     const params = new URLSearchParams()
     params.set('addressId', selectedId)
+    params.set('cep', address.cep)
     if (cartItemIds.length > 0) params.set('itens', cartItemIds.join(','))
-    router.push(`/checkout/pagamento?${params.toString()}`)
+    router.push(`/checkout/frete?${params.toString()}`)
   }
 
   return (
@@ -44,7 +54,11 @@ export function AddressList({ addresses: initialAddresses, cartItemIds }: Props)
       <div className="flex flex-col gap-3">
         {addresses.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 gap-4 text-center bg-white rounded-2xl border border-[var(--color-border)]">
-            <i className="ti ti-map-pin-off text-4xl text-[var(--color-text-tertiary)]" aria-hidden="true" />
+            <MapPinOff
+              size={36}
+              className="text-[var(--color-text-tertiary)]"
+              aria-hidden="true"
+            />
             <p className="text-[var(--color-text-secondary)] text-sm">
               Você ainda não tem endereços cadastrados.
             </p>
@@ -76,7 +90,11 @@ export function AddressList({ addresses: initialAddresses, cartItemIds }: Props)
               className="flex items-center gap-2 text-sm font-semibold text-[var(--color-text-primary)] hover:opacity-80 transition-opacity"
             >
               <span className="w-6 h-6 rounded-full bg-[#FFE600] flex items-center justify-center">
-                <i className="ti ti-plus text-xs text-[var(--color-brand-dark)]" aria-hidden="true" />
+                <Plus
+                  size={12}
+                  className="text-[var(--color-brand-dark)]"
+                  aria-hidden="true"
+                />
               </span>
               Adicionar novo endereço
             </button>
