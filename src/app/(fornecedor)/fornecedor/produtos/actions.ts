@@ -10,6 +10,7 @@ import {
   deleteProduct,
   removeVariationImage,
   updateProduct,
+  updateProductVariation,
   uploadProductThumbnail,
   uploadVariationImages,
 } from '@/services/product-management.service'
@@ -35,7 +36,8 @@ export async function createProductAction(
   formData: FormData
 ): Promise<CreateProductFormState> {
   const title = formData.get('title')?.toString().trim() ?? ''
-  const category_product_id = formData.get('category_product_id')?.toString() ?? ''
+  const category_product_id =
+    formData.get('category_product_id')?.toString() ?? ''
   let brand_id = formData.get('brand_id')?.toString() ?? ''
   const newBrandName = formData.get('newBrandName')?.toString().trim() ?? ''
   const warrantyInformation =
@@ -52,13 +54,18 @@ export async function createProductAction(
 
   const errors: Record<string, string[]> = {}
   if (!title) errors.title = ['Título é obrigatório.']
-  if (!category_product_id) errors.category_product_id = ['Selecione uma categoria.']
+  if (!category_product_id)
+    errors.category_product_id = ['Selecione uma categoria.']
   if (!brand_id && !newBrandName)
-    errors.brand_id = ['Selecione uma marca existente ou informe o nome de uma nova.']
+    errors.brand_id = [
+      'Selecione uma marca existente ou informe o nome de uma nova.',
+    ]
   if (!warrantyInformation)
     errors.warrantyInformation = ['Informe a garantia do produto.']
   if (!variationTitle || variationTitle.length < 5)
-    errors.variationTitle = ['Título da variação deve ter ao menos 5 caracteres.']
+    errors.variationTitle = [
+      'Título da variação deve ter ao menos 5 caracteres.',
+    ]
   if (!variationDescription || variationDescription.length < 10)
     errors.variationDescription = [
       'Descrição da variação deve ter ao menos 10 caracteres.',
@@ -115,6 +122,94 @@ export async function createProductAction(
 
   revalidatePath('/fornecedor/produtos')
   redirect(`/fornecedor/produtos/${productId}`)
+}
+
+export type UpdateProductFormState = {
+  errors?: Record<string, string[]>
+  message?: string
+  success?: boolean
+}
+
+export async function updateProductAction(
+  productId: string,
+  _prevState: UpdateProductFormState,
+  formData: FormData
+): Promise<UpdateProductFormState> {
+  const title = formData.get('title')?.toString().trim() ?? ''
+
+  if (!title) {
+    return { errors: { title: ['Título é obrigatório.'] } }
+  }
+
+  const token = await getSession()
+  if (!token) redirect('/login')
+
+  try {
+    await updateProduct(productId, { title }, token)
+  } catch {
+    return { message: 'Erro ao atualizar o produto. Tente novamente.' }
+  }
+
+  revalidatePath(`/fornecedor/produtos/${productId}`)
+  revalidatePath('/fornecedor/produtos')
+  return { success: true, message: 'Produto atualizado com sucesso.' }
+}
+
+export type UpdateVariationFormState = {
+  errors?: Record<string, string[]>
+  message?: string
+  success?: boolean
+}
+
+export async function updateVariationAction(
+  variationId: string,
+  productId: string,
+  _prevState: UpdateVariationFormState,
+  formData: FormData
+): Promise<UpdateVariationFormState> {
+  const title = formData.get('title')?.toString().trim() ?? ''
+  const description = formData.get('description')?.toString().trim() ?? ''
+  const price = parseNumber(formData.get('price'))
+  const quantity = parseNumber(formData.get('quantity'))
+  const discountPercentage = formData.get('discountPercentage')
+    ? parseNumber(formData.get('discountPercentage'))
+    : 0
+
+  const errors: Record<string, string[]> = {}
+  if (!title || title.length < 5)
+    errors.title = ['Título deve ter ao menos 5 caracteres.']
+  if (!description || description.length < 10)
+    errors.description = ['Descrição deve ter ao menos 10 caracteres.']
+  if (!Number.isFinite(price) || price < 0)
+    errors.price = ['Informe um preço válido.']
+  if (!Number.isFinite(quantity) || quantity < 0)
+    errors.quantity = ['Informe um estoque válido.']
+
+  if (Object.keys(errors).length > 0) return { errors }
+
+  const token = await getSession()
+  if (!token) redirect('/login')
+
+  try {
+    await updateProductVariation(
+      variationId,
+      {
+        title,
+        description,
+        price,
+        quantity,
+        discountPercentage: Number.isFinite(discountPercentage)
+          ? discountPercentage
+          : 0,
+      },
+      token
+    )
+  } catch {
+    return { message: 'Erro ao atualizar a variação. Tente novamente.' }
+  }
+
+  revalidatePath(`/fornecedor/produtos/${productId}`)
+  return { success: true, message: 'Variação atualizada com sucesso.' }
 }
 
 export async function toggleProductStatusAction(
@@ -183,7 +278,8 @@ export async function addVariationAction(
     errors.title = ['Título deve ter ao menos 5 caracteres.']
   if (!description || description.length < 10)
     errors.description = ['Descrição deve ter ao menos 10 caracteres.']
-  if (!Number.isFinite(price) || price < 0) errors.price = ['Informe um preço válido.']
+  if (!Number.isFinite(price) || price < 0)
+    errors.price = ['Informe um preço válido.']
   if (!Number.isFinite(quantity) || quantity < 0)
     errors.quantity = ['Informe um estoque válido.']
 
@@ -221,7 +317,9 @@ export async function uploadVariationImagesAction(
   _prevState: UploadActionState,
   formData: FormData
 ): Promise<UploadActionState> {
-  const files = formData.getAll('images').filter((f): f is File => f instanceof File && f.size > 0)
+  const files = formData
+    .getAll('images')
+    .filter((f): f is File => f instanceof File && f.size > 0)
   if (files.length === 0) {
     return { error: 'Selecione ao menos uma imagem para enviar.' }
   }

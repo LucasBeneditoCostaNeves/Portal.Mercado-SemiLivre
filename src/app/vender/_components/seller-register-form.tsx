@@ -18,8 +18,8 @@ export function SellerRegisterForm() {
           {state.message}
         </p>
         <p className="text-sm text-[var(--color-text-secondary)]">
-          Use a aba &quot;Entrar&quot; acima com o e-mail e senha que você acabou de
-          cadastrar.
+          Use a aba &quot;Entrar&quot; acima com o e-mail e senha que você
+          acabou de cadastrar.
         </p>
       </div>
     )
@@ -65,7 +65,10 @@ export function SellerRegisterForm() {
       />
 
       {state.message && !state.success && (
-        <p role="alert" className="text-sm text-[var(--color-danger-text)] text-center">
+        <p
+          role="alert"
+          className="text-sm text-[var(--color-danger-text)] text-center"
+        >
           {state.message}
         </p>
       )}

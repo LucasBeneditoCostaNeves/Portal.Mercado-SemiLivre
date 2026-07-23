@@ -12,7 +12,11 @@ export function ProductDeleteButton({ productId }: Props) {
   const [isPending, startTransition] = useTransition()
 
   function handleClick() {
-    if (!confirm('Excluir este produto definitivamente? Essa ação não pode ser desfeita.')) {
+    if (
+      !confirm(
+        'Excluir este produto definitivamente? Essa ação não pode ser desfeita.'
+      )
+    ) {
       return
     }
     startTransition(() => {

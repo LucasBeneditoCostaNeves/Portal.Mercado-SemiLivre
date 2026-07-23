@@ -4,7 +4,9 @@ import { revalidatePath } from 'next/cache'
 import { getSession } from '@/lib/session'
 import { authenticatedFetch } from '@/services/cart.service'
 import { validateCoupon } from '@/services/coupon.service'
+import { quoteShipping } from '@/services/shipping.service'
 import type { CouponActionResult } from '@/types/coupon'
+import type { ShippingOption, ShippingQuoteItem } from '@/types/shipping'
 
 export async function addToCart(productVariationId: string, quantity: number) {
   const token = await getSession()
@@ -85,4 +87,28 @@ export async function applyCouponAction(
 
 export async function removeCouponAction(): Promise<{ success: boolean }> {
   return { success: true }
+}
+
+type ShippingQuoteResult =
+  | { success: true; options: ShippingOption[] }
+  | { error: string }
+
+export async function quoteCartShippingAction(
+  cep: string,
+  items: ShippingQuoteItem[]
+): Promise<ShippingQuoteResult> {
+  const token = await getSession()
+  if (!token) return { error: 'Não autenticado' }
+
+  const cleanCep = cep.replace(/\D/g, '')
+  if (cleanCep.length !== 8) return { error: 'CEP inválido' }
+
+  try {
+    const options = await quoteShipping(token, cleanCep, items)
+    return { success: true, options }
+  } catch (err) {
+    return {
+      error: err instanceof Error ? err.message : 'Erro ao calcular o frete',
+    }
+  }
 }

@@ -39,7 +39,9 @@ export function ProductCreateForm({ categories, brands }: Props) {
             className={fieldClass}
           />
           {state.errors?.title && (
-            <p className="text-xs text-[var(--color-danger-text)]">{state.errors.title[0]}</p>
+            <p className="text-xs text-[var(--color-danger-text)]">
+              {state.errors.title[0]}
+            </p>
           )}
         </div>
 
@@ -48,7 +50,12 @@ export function ProductCreateForm({ categories, brands }: Props) {
             <label htmlFor="category_product_id" className={labelClass}>
               Categoria
             </label>
-            <select id="category_product_id" name="category_product_id" required className={fieldClass}>
+            <select
+              id="category_product_id"
+              name="category_product_id"
+              required
+              className={fieldClass}
+            >
               <option value="">Selecione...</option>
               {categories.map((category) => (
                 <option key={category.id} value={category.id}>
@@ -104,7 +111,9 @@ export function ProductCreateForm({ categories, brands }: Props) {
               </div>
             )}
             {state.errors?.brand_id && (
-              <p className="text-xs text-[var(--color-danger-text)]">{state.errors.brand_id[0]}</p>
+              <p className="text-xs text-[var(--color-danger-text)]">
+                {state.errors.brand_id[0]}
+              </p>
             )}
           </div>
         </div>
@@ -238,7 +247,10 @@ export function ProductCreateForm({ categories, brands }: Props) {
       </fieldset>
 
       {state.message && (
-        <p role="alert" className="text-sm text-[var(--color-danger-text)] text-center">
+        <p
+          role="alert"
+          className="text-sm text-[var(--color-danger-text)] text-center"
+        >
           {state.message}
         </p>
       )}

@@ -8,6 +8,7 @@ import type {
   SellerProduct,
   SellerProductVariation,
   UpdateProductData,
+  UpdateProductVariationData,
 } from '@/types/product-management'
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL
@@ -80,10 +81,29 @@ export function createProductVariation(
   data: CreateProductVariationData,
   token: string
 ): Promise<SellerProductVariation> {
-  return authenticatedFetch<SellerProductVariation>('/productVariation', token, {
-    method: 'POST',
-    body: JSON.stringify(data),
-  })
+  return authenticatedFetch<SellerProductVariation>(
+    '/productVariation',
+    token,
+    {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }
+  )
+}
+
+export function updateProductVariation(
+  id: string,
+  data: UpdateProductVariationData,
+  token: string
+): Promise<{ message: string }> {
+  return authenticatedFetch<{ message: string }>(
+    `/productVariation/${id}`,
+    token,
+    {
+      method: 'PATCH',
+      body: JSON.stringify(data),
+    }
+  )
 }
 
 export async function uploadVariationImages(
@@ -132,7 +152,9 @@ export function createBrand(name: string, token: string): Promise<Brand> {
   })
 }
 
-export function listProductCategories(token: string): Promise<ProductCategory[]> {
+export function listProductCategories(
+  token: string
+): Promise<ProductCategory[]> {
   return authenticatedFetch<ProductCategory[]>('/categoryProduct', token, {
     cache: 'no-store',
   })
@@ -141,7 +163,11 @@ export function listProductCategories(token: string): Promise<ProductCategory[]>
 export function listProductVariations(
   token: string
 ): Promise<SellerProductVariation[]> {
-  return authenticatedFetch<SellerProductVariation[]>('/productVariation', token, {
-    cache: 'no-store',
-  })
+  return authenticatedFetch<SellerProductVariation[]>(
+    '/productVariation',
+    token,
+    {
+      cache: 'no-store',
+    }
+  )
 }

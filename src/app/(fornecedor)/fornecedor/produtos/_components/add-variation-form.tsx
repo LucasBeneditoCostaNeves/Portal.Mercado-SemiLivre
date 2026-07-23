@@ -56,7 +56,9 @@ export function AddVariationForm({ productId }: { productId: string }) {
           className={fieldClass}
         />
         {state.errors?.title && (
-          <p className="text-xs text-[var(--color-danger-text)]">{state.errors.title[0]}</p>
+          <p className="text-xs text-[var(--color-danger-text)]">
+            {state.errors.title[0]}
+          </p>
         )}
       </div>
 
@@ -87,7 +89,9 @@ export function AddVariationForm({ productId }: { productId: string }) {
             className={fieldClass}
           />
           {state.errors?.price && (
-            <p className="text-xs text-[var(--color-danger-text)]">{state.errors.price[0]}</p>
+            <p className="text-xs text-[var(--color-danger-text)]">
+              {state.errors.price[0]}
+            </p>
           )}
         </div>
         <div className="flex flex-col gap-1">

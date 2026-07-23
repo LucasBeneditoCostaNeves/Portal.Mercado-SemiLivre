@@ -49,6 +49,15 @@ export type CreateProductVariationData = {
   product_id: string
 }
 
+export type UpdateProductVariationData = {
+  title?: string
+  description?: string
+  price?: number
+  quantity?: number
+  discountPercentage?: number
+  status?: boolean
+}
+
 export type ProductVariationImage = {
   id: string
   link: string

@@ -2,7 +2,7 @@
 
 import { useActionState } from 'react'
 import Link from 'next/link'
-import { ArrowRight, Lock } from 'lucide-react'
+import { ArrowRight, Lock, Store } from 'lucide-react'
 import { loginWithEmail } from '@/app/login/actions'
 import type { LoginFormState } from '@/domain/auth/types'
 import { FormField } from '@/components/ui/form-field'
@@ -112,6 +112,14 @@ export function LoginForm() {
           Conexão segura com criptografia SSL
         </span>
       </div>
+
+      <Link
+        href="/vender"
+        className="flex items-center justify-center gap-1.5 text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-brand-dark)] transition-colors"
+      >
+        <Store className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+        Quer vender no Mercado Semilivre?
+      </Link>
     </form>
   )
 }

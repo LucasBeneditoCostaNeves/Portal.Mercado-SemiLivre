@@ -7,7 +7,7 @@ export function CouponStatusBadge({ active }: Props) {
     <span
       className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold ${
         active
-          ? 'bg-emerald-500/12 text-[var(--color-success-text)]'
+          ? 'bg-[var(--color-success-text)]/15 text-[var(--color-success-text)]'
           : 'bg-[var(--color-bg-elevated)] text-[var(--color-text-tertiary)]'
       }`}
     >

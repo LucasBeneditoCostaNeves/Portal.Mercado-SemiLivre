@@ -112,7 +112,7 @@ export default async function Navbar() {
           aria-label="Ações do usuário"
         >
           <UserButton />
-          <Link href="/ajuda" className={navLinkClass}>
+          <Link href="/pedidos" className={navLinkClass}>
             <Image
               src="/icon-request.svg"
               alt=""
@@ -121,7 +121,7 @@ export default async function Navbar() {
               aria-hidden="true"
             />
             <span className="text-[11px] font-medium whitespace-nowrap">
-              Ajuda
+              Pedidos
             </span>
           </Link>
           <Link href="/favoritos" className={navLinkClass}>

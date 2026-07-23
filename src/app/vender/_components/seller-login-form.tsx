@@ -33,7 +33,10 @@ export function SellerLoginForm() {
       />
 
       {state.message && !state.success && (
-        <p role="alert" className="text-sm text-[var(--color-danger-text)] text-center">
+        <p
+          role="alert"
+          className="text-sm text-[var(--color-danger-text)] text-center"
+        >
           {state.message}
         </p>
       )}

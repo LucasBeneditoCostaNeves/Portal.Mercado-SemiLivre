@@ -63,7 +63,11 @@ export function ThumbnailUpload({
             unoptimized
           />
         ) : (
-          <Package size={24} className="text-[var(--color-text-tertiary)]" aria-hidden="true" />
+          <Package
+            size={24}
+            className="text-[var(--color-text-tertiary)]"
+            aria-hidden="true"
+          />
         )}
       </div>
 

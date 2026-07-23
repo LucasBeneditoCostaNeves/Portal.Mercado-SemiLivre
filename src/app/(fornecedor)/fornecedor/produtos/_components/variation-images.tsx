@@ -21,11 +21,7 @@ type Props = {
   images: ProductVariationImage[]
 }
 
-export function VariationImages({
-  productId,
-  variationId,
-  images,
-}: Props) {
+export function VariationImages({ productId, variationId, images }: Props) {
   const action = uploadVariationImagesAction.bind(null, variationId, productId)
   const [state, formAction] = useActionState(action, INITIAL_STATE)
   const [isRemoving, startRemoving] = useTransition()

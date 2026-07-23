@@ -1,11 +1,10 @@
-import Link from 'next/link'
-import { ArrowLeft } from 'lucide-react'
 import { getSession } from '@/lib/session'
 import {
   listBrands,
   listProductCategories,
 } from '@/services/product-management.service'
 import { ProductCreateForm } from '../_components/product-create-form'
+import { PageHeader } from '../../../_components/seller-shell'
 
 export default async function NovoProdutoPage() {
   const token = await getSession()
@@ -16,24 +15,12 @@ export default async function NovoProdutoPage() {
   ])
 
   return (
-    <div className="min-h-screen bg-[var(--color-bg-primary)]">
-      <main className="max-w-2xl mx-auto px-4 sm:px-6 py-8">
-        <div className="flex items-center gap-3 mb-6">
-          <Link
-            href="/fornecedor/produtos"
-            className="text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] transition-colors"
-          >
-            <ArrowLeft size={18} aria-hidden="true" />
-          </Link>
-          <h1 className="text-xl font-bold text-[var(--color-text-primary)]">
-            Novo Produto
-          </h1>
-        </div>
+    <>
+      <PageHeader title="Novo Produto" backHref="/fornecedor/produtos" />
 
-        <div className="bg-[var(--color-surface-card)] rounded-xl border border-[var(--color-border)] p-6">
-          <ProductCreateForm categories={categories} brands={brands} />
-        </div>
-      </main>
-    </div>
+      <div className="w-full max-w-2xl bg-[var(--color-surface-card)] rounded-xl border border-[var(--color-border)] p-6">
+        <ProductCreateForm categories={categories} brands={brands} />
+      </div>
+    </>
   )
 }
