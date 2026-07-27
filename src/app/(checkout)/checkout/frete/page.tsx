@@ -7,14 +7,19 @@ import { ShippingOptions } from './_components/shipping-options'
 import { ShippingError } from './_components/shipping-error'
 
 type Props = {
-  searchParams: Promise<{ addressId?: string; cep?: string; itens?: string }>
+  searchParams: Promise<{
+    addressId?: string
+    cep?: string
+    itens?: string
+    coupon?: string
+  }>
 }
 
 export default async function CheckoutShippingPage({ searchParams }: Props) {
   const token = await getSession()
   if (!token) redirect('/login')
 
-  const { addressId, cep, itens } = await searchParams
+  const { addressId, cep, itens, coupon } = await searchParams
   if (!addressId || !cep) redirect('/checkout/endereco')
 
   const cart = await getCart(token)
@@ -54,6 +59,7 @@ export default async function CheckoutShippingPage({ searchParams }: Props) {
           options={options}
           addressId={addressId}
           cartItemIds={cartItemIds}
+          coupon={coupon}
         />
       )}
     </main>

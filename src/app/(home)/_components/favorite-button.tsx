@@ -93,11 +93,15 @@ export default function FavoriteButton({
       className={`flex items-center justify-center disabled:opacity-50 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-brand-dark)] ${className}`}
     >
       <Heart
+        key={isFavorite ? 'on' : 'off'}
         size={size_}
         aria-hidden="true"
         strokeWidth={2}
-        style={{ transition: 'transform 0.15s ease, fill 0.25s ease' }}
-        className={`text-red-600 ${isFavorite ? 'scale-110' : 'scale-100 hover:scale-105'}`}
+        className={`text-red-600 transition-[fill,transform] duration-200 ${
+          isFavorite
+            ? 'scale-110 animate-favorite-pop'
+            : 'scale-100 hover:scale-105'
+        }`}
         fill={isFavorite ? 'currentColor' : 'none'}
       />
     </button>

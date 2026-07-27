@@ -3,6 +3,7 @@ import type {
   FavoritesList,
   FavoriteStatus,
 } from '@/types/favorites'
+import { resolveMediaUrl } from '@/lib/media-url'
 import { authenticatedFetch } from './cart.service'
 
 export async function getFavorites(
@@ -10,11 +11,18 @@ export async function getFavorites(
   page = 1,
   limit = 20
 ): Promise<FavoritesList> {
-  return authenticatedFetch<FavoritesList>(
+  const data = await authenticatedFetch<FavoritesList>(
     `/favorites?page=${page}&limit=${limit}`,
     token,
     { cache: 'no-store' }
   )
+  return {
+    ...data,
+    items: data.items.map((item) => ({
+      ...item,
+      thumbnail: resolveMediaUrl(item.thumbnail),
+    })),
+  }
 }
 
 export async function checkFavorite(

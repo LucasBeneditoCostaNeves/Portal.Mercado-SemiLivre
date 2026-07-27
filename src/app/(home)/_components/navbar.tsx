@@ -40,7 +40,7 @@ async function CartBadge() {
     if (total === 0) return null
 
     return (
-      <span className="absolute -top-1.5 -right-2 bg-[var(--color-brand-dark)] text-[var(--color-brand)] text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center leading-none">
+      <span className="absolute -top-1.5 -right-2 bg-[var(--color-brand-dark)] text-[var(--color-brand)] text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center leading-none animate-badge-pop">
         {total > 99 ? '99+' : total}
       </span>
     )
@@ -112,7 +112,7 @@ export default async function Navbar() {
           aria-label="Ações do usuário"
         >
           <UserButton />
-          <Link href="/ajuda" className={navLinkClass}>
+          <Link href="/pedidos" className={navLinkClass}>
             <Image
               src="/icon-request.svg"
               alt=""
@@ -121,7 +121,7 @@ export default async function Navbar() {
               aria-hidden="true"
             />
             <span className="text-[11px] font-medium whitespace-nowrap">
-              Ajuda
+              Pedidos
             </span>
           </Link>
           <Link href="/favoritos" className={navLinkClass}>

@@ -21,13 +21,14 @@ export default function ProductsSection({
     <section>
       <SectionHeader title={title} href={href} linkLabel={linkLabel} />
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-2.5">
-        {products.map((product) => (
+        {products.map((product, index) => (
           <ProductCard
             key={product.id}
             product={product}
             sourcePage="home"
             initialIsFavorite={product.id in favoritesMap}
             initialFavoriteId={favoritesMap[product.id] ?? null}
+            enterIndex={index}
           />
         ))}
       </div>

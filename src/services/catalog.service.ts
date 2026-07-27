@@ -7,8 +7,27 @@ import type {
 } from '@/domain/catalog/types'
 import type { CategoryPageSearchParams } from '@/types/category'
 import type { SearchParams, SearchResult } from '@/types/search'
+import { resolveMediaUrl } from '@/lib/media-url'
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL
+
+function normalizeProduct(product: Product): Product {
+  return { ...product, imageUrl: resolveMediaUrl(product.imageUrl) }
+}
+
+function normalizeProductDetail(product: ProductDetail): ProductDetail {
+  return {
+    ...product,
+    imageUrl: resolveMediaUrl(product.imageUrl),
+    images: product.images.map((url) => resolveMediaUrl(url)),
+  }
+}
+
+function normalizePaginated(
+  response: PaginatedProductsResponse
+): PaginatedProductsResponse {
+  return { ...response, items: response.items.map(normalizeProduct) }
+}
 
 async function catalogFetch<T>(
   path: string,
@@ -47,14 +66,14 @@ export async function getBestsellers(limit: number): Promise<Product[]> {
   const data = await catalogFetch<{ items: Product[] }>(
     `/catalog/products?category=bestsellers&limit=${limit}`
   )
-  return data.items
+  return data.items.map(normalizeProduct)
 }
 
 export async function getRecommended(limit: number): Promise<Product[]> {
   const data = await catalogFetch<{ items: Product[] }>(
     `/catalog/products?category=recommended&limit=${limit}`
   )
-  return data.items
+  return data.items.map(normalizeProduct)
 }
 
 export async function getDepartments(): Promise<Department[]> {
@@ -65,9 +84,10 @@ export async function getDepartments(): Promise<Department[]> {
 }
 
 export async function getProductDetail(id: string): Promise<ProductDetail> {
-  return catalogFetch<ProductDetail>(`/catalog/products/${id}`, {
+  const product = await catalogFetch<ProductDetail>(`/catalog/products/${id}`, {
     next: { revalidate: 3600 },
   })
+  return normalizeProductDetail(product)
 }
 
 type ReviewsParams = {
@@ -108,9 +128,11 @@ export async function getProductsByCategory(
   if (params.maxPrice) qs.set('maxPrice', params.maxPrice)
   if (params.minRating) qs.set('minRating', params.minRating)
   if (params.brand) qs.set('brand', params.brand)
-  return catalogFetch<PaginatedProductsResponse>(`/catalog/products?${qs}`, {
-    next: { revalidate: 30 },
-  })
+  const data = await catalogFetch<PaginatedProductsResponse>(
+    `/catalog/products?${qs}`,
+    { next: { revalidate: 30 } }
+  )
+  return normalizePaginated(data)
 }
 
 export async function searchProducts(
@@ -118,7 +140,8 @@ export async function searchProducts(
   params: SearchParams
 ): Promise<SearchResult> {
   const qs = buildSearchQuery(query, { limit: 20, ...params })
-  return catalogFetch<SearchResult>(`/catalog/products?${qs}`, {
+  const data = await catalogFetch<SearchResult>(`/catalog/products?${qs}`, {
     next: { revalidate: 30 },
   })
+  return normalizePaginated(data)
 }

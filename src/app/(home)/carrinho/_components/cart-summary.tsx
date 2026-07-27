@@ -1,12 +1,20 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import { ChevronRight, Lock, RefreshCw, Package } from 'lucide-react'
 import type { CartItem } from '@/types/cart'
 import type { AppliedCoupon } from '@/types/coupon'
+import type { ShippingOption } from '@/types/shipping'
 import { CouponField } from '@/components/coupon-field'
 import { useCartSelection } from './cart-selection-context'
+import { quoteCartShippingAction } from '../actions'
+
+function formatCep(value: string) {
+  const digits = value.replace(/\D/g, '').slice(0, 8)
+  if (digits.length <= 5) return digits
+  return `${digits.slice(0, 5)}-${digits.slice(5)}`
+}
 
 function formatPrice(value: number) {
   return Number(value).toLocaleString('pt-BR', {
@@ -24,13 +32,19 @@ export function CartSummary({ items }: Props) {
   const { selectedIds } = useCartSelection()
   const [cep, setCep] = useState('')
   const [appliedCoupon, setAppliedCoupon] = useState<AppliedCoupon | null>(null)
+  const [shippingOptions, setShippingOptions] = useState<ShippingOption[] | null>(null)
+  const [shippingError, setShippingError] = useState<string | null>(null)
+  const [isQuoting, startQuoteTransition] = useTransition()
 
   const selectedItems = items.filter((item) => selectedIds.has(item.id))
   const selectedIds_arr = selectedItems.map((item) => item.id)
 
   function handleContinue() {
     if (selectedIds_arr.length === 0) return
-    router.push(`/checkout/endereco?itens=${selectedIds_arr.join(',')}`)
+    const params = new URLSearchParams()
+    params.set('itens', selectedIds_arr.join(','))
+    if (appliedCoupon) params.set('coupon', appliedCoupon.code)
+    router.push(`/checkout/endereco?${params.toString()}`)
   }
 
   const totalQty = selectedItems.reduce((acc, item) => acc + item.quantity, 0)
@@ -46,6 +60,26 @@ export function CartSummary({ items }: Props) {
     selectedItems.length > 0 && selectedItems.every((item) => item.freeShipping)
 
   const total = subtotal - (appliedCoupon?.discountAmount ?? 0)
+
+  function handleCalculateShipping() {
+    const cleanCep = cep.replace(/\D/g, '')
+    if (cleanCep.length !== 8 || selectedItems.length === 0) return
+
+    setShippingError(null)
+    setShippingOptions(null)
+    startQuoteTransition(async () => {
+      const items = selectedItems.map((item) => ({
+        productVariationId: item.variationId,
+        quantity: item.quantity,
+      }))
+      const result = await quoteCartShippingAction(cleanCep, items)
+      if ('error' in result) {
+        setShippingError(result.error)
+      } else {
+        setShippingOptions(result.options)
+      }
+    })
+  }
 
   return (
     <div className="flex flex-col gap-3 sticky top-4">
@@ -110,19 +144,64 @@ export function CartSummary({ items }: Props) {
           <div className="flex gap-2">
             <input
               type="text"
+              inputMode="numeric"
               value={cep}
-              onChange={(e) => setCep(e.target.value)}
+              onChange={(e) => {
+                setCep(formatCep(e.target.value))
+                setShippingOptions(null)
+                setShippingError(null)
+              }}
               placeholder="00000-000"
               maxLength={9}
               className="flex-1 px-3 py-2 text-sm rounded-lg border border-[var(--color-border)] bg-white text-[var(--color-text-primary)] placeholder:text-[var(--color-text-tertiary)] focus:outline-none focus:ring-1 focus:ring-[#2D3277]"
             />
             <button
               type="button"
-              className="px-4 py-2 text-sm font-semibold rounded-lg bg-[#2D3277] text-white hover:opacity-90 transition-opacity shrink-0"
+              onClick={handleCalculateShipping}
+              disabled={isQuoting || selectedItems.length === 0}
+              className="px-4 py-2 text-sm font-semibold rounded-lg bg-[#2D3277] text-white hover:opacity-90 transition-opacity shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
             >
-              Calcular
+              {isQuoting ? 'Calculando...' : 'Calcular'}
             </button>
           </div>
+
+          {shippingError && (
+            <p className="text-xs text-red-500">{shippingError}</p>
+          )}
+
+          {shippingOptions && shippingOptions.length > 0 && (
+            <div className="flex flex-col rounded-lg border border-[var(--color-border)] divide-y divide-[var(--color-border)] overflow-hidden">
+              {shippingOptions.map((option, index) => (
+                <div
+                  key={`${option.carrier}-${option.service}-${index}`}
+                  className="flex items-center justify-between gap-3 px-3 py-2 text-xs"
+                >
+                  <div className="flex flex-col gap-0.5 min-w-0">
+                    <span className="font-medium text-[var(--color-text-primary)] truncate">
+                      {option.carrier} · {option.service}
+                    </span>
+                    <span className="text-[var(--color-text-tertiary)]">
+                      até {option.deliveryDays}{' '}
+                      {option.deliveryDays === 1
+                        ? 'dia útil'
+                        : 'dias úteis'}
+                    </span>
+                  </div>
+                  <span className="font-semibold text-[var(--color-text-primary)] whitespace-nowrap shrink-0">
+                    {option.price === 0
+                      ? 'Grátis'
+                      : `R$ ${formatPrice(option.price)}`}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {shippingOptions && shippingOptions.length === 0 && (
+            <p className="text-xs text-[var(--color-text-secondary)]">
+              Nenhuma opção de frete disponível para este CEP.
+            </p>
+          )}
         </div>
 
         <button

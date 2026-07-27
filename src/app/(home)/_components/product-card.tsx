@@ -24,6 +24,7 @@ type Props = {
   sourcePage?: SourcePage
   initialIsFavorite?: boolean
   initialFavoriteId?: string | null
+  enterIndex?: number
 }
 
 export default function ProductCard({
@@ -31,6 +32,7 @@ export default function ProductCard({
   sourcePage = 'home',
   initialIsFavorite = false,
   initialFavoriteId = null,
+  enterIndex,
 }: Props) {
   const { intPart, cents } = formatPrice(product.price)
 
@@ -38,10 +40,17 @@ export default function ProductCard({
     void recordProductClick(product.id, sourcePage)
   }
 
+  const enterClass = enterIndex === undefined ? '' : 'enter-rise'
+  const enterStyle =
+    enterIndex === undefined
+      ? undefined
+      : ({ '--enter-index': enterIndex } as React.CSSProperties)
+
   return (
     <Link
       href={`/produto/${product.id}`}
-      className="group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-brand-dark)]"
+      style={enterStyle}
+      className={`group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--color-brand-dark)] ${enterClass}`}
       onClick={handleClick}
     >
       <article className="h-full bg-[var(--color-surface-card)] border border-[var(--color-border)] rounded-xl p-3 flex flex-col gap-2 cursor-pointer transition-all group-hover:border-[var(--color-bg-elevated)] group-hover:shadow-lg group-hover:-translate-y-1">
@@ -59,6 +68,7 @@ export default function ProductCard({
             fill
             className="object-contain"
             sizes="(max-width: 1024px) 50vw, 25vw"
+            unoptimized
           />
         </div>
 

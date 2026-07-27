@@ -56,6 +56,7 @@ export default function ProductGallery({ imageUrl, images, title }: Props) {
                 width={48}
                 height={48}
                 className="object-contain w-full h-full"
+                unoptimized
               />
             </button>
           ))
@@ -85,6 +86,7 @@ export default function ProductGallery({ imageUrl, images, title }: Props) {
               className="object-contain"
               priority
               sizes="(max-width: 640px) 90vw, (max-width: 1024px) 55vw, 640px"
+              unoptimized
             />
             {mousePos && (
               <div

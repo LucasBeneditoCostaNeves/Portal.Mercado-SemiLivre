@@ -5,7 +5,7 @@ import { createAdminCouponAction } from '../actions'
 
 export default function AdminNovoCupomPage() {
   return (
-    <div className="min-h-screen bg-[var(--color-bg-secondary)]">
+    <div className="min-h-screen bg-[var(--color-bg-primary)]">
       <main className="max-w-2xl mx-auto px-4 sm:px-6 py-8">
         <div className="flex items-center gap-3 mb-6">
           <Link
@@ -19,7 +19,7 @@ export default function AdminNovoCupomPage() {
           </h1>
         </div>
 
-        <div className="bg-white rounded-xl border border-[var(--color-border)] p-6">
+        <div className="bg-[var(--color-surface-card)] rounded-xl border border-[var(--color-border)] p-6">
           <CouponForm
             allowGlobalScope
             action={createAdminCouponAction}

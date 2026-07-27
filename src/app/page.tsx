@@ -38,31 +38,37 @@ export default async function Home() {
       <Navbar />
       <Subnav />
 
-      <main className="flex-1 flex flex-col gap-5 px-6 lg:px-4 py-5 max-w-[1200px] mx-auto w-full">
+      <main className="flex-1 flex flex-col px-6 lg:px-4 py-5 pb-12 max-w-[1200px] mx-auto w-full">
         <h1 className="sr-only">Mercado Semilivre</h1>
         <HeroBanner />
 
-        <section>
+        <section className="mt-5">
           <SectionHeader title="Departamentos" />
           <DepartmentsGrid departments={departments} />
         </section>
 
-        <ProductsSection
-          title="Mais vendidos"
-          products={bestsellers}
-          href="/c/bestsellers"
-          favoritesMap={favoritesMap}
-        />
+        <div className="mt-10 lg:mt-14">
+          <ProductsSection
+            title="Mais vendidos"
+            products={bestsellers}
+            href="/c/bestsellers"
+            favoritesMap={favoritesMap}
+          />
+        </div>
 
-        <PromoRow />
+        <div className="mt-8">
+          <PromoRow />
+        </div>
 
-        <ProductsSection
-          title="Recomendados para você"
-          products={recommended}
-          href="/c/recommended"
-          linkLabel="Ver mais"
-          favoritesMap={favoritesMap}
-        />
+        <div className="mt-10 lg:mt-14">
+          <ProductsSection
+            title="Recomendados para você"
+            products={recommended}
+            href="/c/recommended"
+            linkLabel="Ver mais"
+            favoritesMap={favoritesMap}
+          />
+        </div>
       </main>
 
       <HomeFooter />

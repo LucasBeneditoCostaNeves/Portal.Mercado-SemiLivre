@@ -13,8 +13,8 @@ export default function SectionHeader({
   linkLabel = 'Ver todos',
 }: Props) {
   return (
-    <div className="flex items-center justify-between mb-3">
-      <h3 className="text-base font-medium text-[var(--color-text-primary)]">
+    <div className="flex items-center justify-between mb-4">
+      <h3 className="text-lg font-medium text-[var(--color-text-primary)] tracking-tight">
         {title}
       </h3>
       {href && (

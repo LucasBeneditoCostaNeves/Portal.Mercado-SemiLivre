@@ -12,6 +12,7 @@ import ProductInfoCards from './_components/product-info-cards'
 import ProductPurchasePanel from './_components/product-purchase-panel'
 import ProductSpecs from './_components/product-specs'
 import ProductReviewsSection from './_components/product-reviews-section'
+import ProductQuestionsSection from './_components/product-questions-section'
 import Navbar from '../../_components/navbar'
 
 type Props = {
@@ -60,6 +61,20 @@ function ReviewsSectionSkeleton() {
           </div>
         ))}
       </div>
+    </div>
+  )
+}
+
+function QuestionsSectionSkeleton() {
+  return (
+    <div className="flex flex-col gap-4 pt-6 border-t border-[var(--color-border)] animate-pulse">
+      <div className="h-6 w-56 bg-[var(--color-bg-secondary)] rounded" />
+      {Array.from({ length: 2 }).map((_, i) => (
+        <div key={i} className="flex flex-col gap-2 pb-4">
+          <div className="h-4 w-2/3 bg-[var(--color-bg-secondary)] rounded" />
+          <div className="h-4 w-1/2 bg-[var(--color-bg-secondary)] rounded" />
+        </div>
+      ))}
     </div>
   )
 }
@@ -129,6 +144,10 @@ export default async function ProductDetailPage({
             productId={id}
             searchParams={resolvedSearchParams}
           />
+        </Suspense>
+
+        <Suspense fallback={<QuestionsSectionSkeleton />}>
+          <ProductQuestionsSection productId={id} />
         </Suspense>
       </main>
     </>

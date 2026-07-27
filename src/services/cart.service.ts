@@ -1,4 +1,5 @@
 import type { Cart } from '@/types/cart'
+import { resolveMediaUrl } from '@/lib/media-url'
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL
 
@@ -32,5 +33,14 @@ export async function authenticatedFetch<T>(
 }
 
 export async function getCart(token: string): Promise<Cart> {
-  return authenticatedFetch<Cart>('/cart', token, { cache: 'no-store' })
+  const cart = await authenticatedFetch<Cart>('/cart', token, {
+    cache: 'no-store',
+  })
+  return {
+    ...cart,
+    items: cart.items.map((item) => ({
+      ...item,
+      productThumbnail: resolveMediaUrl(item.productThumbnail),
+    })),
+  }
 }
